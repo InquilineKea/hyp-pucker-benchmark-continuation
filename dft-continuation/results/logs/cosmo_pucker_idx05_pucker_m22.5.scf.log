@@ -1,0 +1,246 @@
+#INFO: **** input file is /home/ubuntu/repos/psi_exo_continuation/src/run_cosmo_pucker.py ****
+#!/usr/bin/env python3
+"""Resumable B3LYP-D3(BJ)/def2-SVP/ddCOSMO(water, eps=78.3553) single points on the 13 gas-phase GFN2-xTB pucker-scan
+geometries (indices 2-14), plus a control re-run of index 0 against the original PR record.
+
+Not a planned job of PR #12: this extends the PR's existing ddCOSMO method (hypbench/qm.py:dft_sp with solvent_eps)
+to the pucker scan. Output: results/cosmo_pucker_dft.jsonl, results/cosmo_control.jsonl, logs in results/logs/cosmo_*.
+"""
+import argparse
+import datetime as dt
+import json
+import os
+import sys
+import time
+import traceback
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from run_psi_exo_dft import append_jsonl, get_versions, load_jsonl  # noqa: E402
+
+METHOD = "B3LYP-D3BJ/def2-SVP/ddCOSMO(water)"
+SETTINGS = dict(xc="b3lyp", basis="def2-svp", disp="d3bj", grid=3, conv_tol=1e-9, density_fit=True, solvent="ddCOSMO", solvent_eps=78.3553)
+
+
+def single_point(symbols, xyz, log, threads):
+    from pyscf import dft, gto, lib
+
+    lib.num_threads(threads)
+    t0 = time.perf_counter()
+    mol = gto.M(atom=[(s, tuple(x)) for s, x in zip(symbols, xyz)], basis="def2-svp", unit="Angstrom", verbose=4, output=log)
+    mf = dft.RKS(mol, xc="b3lyp").density_fit()
+    mf = mf.ddCOSMO()
+    mf.with_solvent.eps = SETTINGS["solvent_eps"]
+    mf.grids.level = 3
+    mf.conv_tol = 1e-9
+    mf.disp = "d3bj"
+    e = float(mf.kernel())
+    out = dict(e_tot=e, e_disp=float(mf.scf_summary.get("dispersion", float("nan"))), e_solvent=float(mf.scf_summary.get("e_solvent", float("nan"))),
+               converged=bool(mf.converged), nbas=int(mol.nao), scf_cycles=int(getattr(mf, "cycles", -1)), seconds=round(time.perf_counter() - t0, 3))
+    mol.stdout.flush()
+    mol.stdout.close()
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    ap.add_argument("--threads", type=int, default=os.cpu_count() or 1)
+    a = ap.parse_args()
+    inp, res = os.path.join(a.root, "inputs"), os.path.join(a.root, "results")
+    G = json.load(open(os.path.join(inp, "qm_geometries.json")))
+    orig = {r["index"]: r for r in load_jsonl(os.path.join(inp, "dft_energies.jsonl")) if r["method"] == METHOD}
+    jobs = [("control", 0, os.path.join(res, "cosmo_control.jsonl"))] + [
+        ("pucker", i, os.path.join(res, "cosmo_pucker_dft.jsonl")) for i, p in enumerate(G["points"]) if p["scan"] == "pucker"]
+    versions = get_versions()
+    for role, i, out in jobs:
+        if i in {r["index"] for r in load_jsonl(out) if r.get("converged")}:
+            continue
+        pt = G["points"][i]
+        lab = pt["label"].replace("+", "p").replace("-", "m")
+        rel = os.path.join("results", "logs", f"cosmo_{role}_idx{i:02d}_{pt['scan']}_{lab}.scf.log")
+        base = dict(index=i, scan=pt["scan"], label=pt["label"], constraints=pt["constraints"], method=METHOD, method_settings=SETTINGS,
+                    role=role, threads=a.threads, versions=versions, raw_log=rel, timestamp_utc=dt.datetime.now(dt.timezone.utc).isoformat())
+        try:
+            r = single_point(G["symbols"], pt["xyz"], os.path.join(a.root, rel), a.threads)
+            rec = dict(base, **r, status="ok" if r["converged"] else "not_converged")
+            if role == "control":
+                rec["original_e_tot"] = orig[i]["e_tot"]
+                rec["delta_kcal"] = (r["e_tot"] - orig[i]["e_tot"]) * 627.509474
+            append_jsonl(out, rec)
+            if not r["converged"]:
+                append_jsonl(os.path.join(res, "failures.jsonl"), dict(rec, error="SCF did not converge"))
+            print(f"[DONE] {role} idx={i} {pt['label']} e={r['e_tot']:.10f} conv={r['converged']} t={r['seconds']}s" + (f" dE_vs_orig={rec['delta_kcal']:.2e} kcal/mol" if role == "control" else ""), flush=True)
+        except Exception as exc:
+            append_jsonl(os.path.join(res, "failures.jsonl"), dict(base, status="error", converged=False, error=repr(exc), traceback=traceback.format_exc()))
+            print(f"[FAIL] idx={i}: {exc!r}", flush=True)
+    done = {r["index"] for r in load_jsonl(os.path.join(res, "cosmo_pucker_dft.jsonl")) if r.get("converged")}
+    print("[SUMMARY] remaining pucker indices:", [i for _, i, _ in jobs[1:] if i not in done], flush=True)
+
+
+if __name__ == "__main__":
+    main()
+#INFO: ******************** input file end ********************
+
+
+System: uname_result(system='Linux', node='devin-box', release='6.8.0-1060-aws', version='#63~22.04.1-Ubuntu SMP Tue Jun 30 02:32:53 UTC 2026', machine='x86_64')  Threads 8
+Python 3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]
+numpy 2.2.6  scipy 1.15.3  h5py 3.16.0
+Date: Sun Dec 13 05:15:20 2026
+PySCF version 2.15.1
+PySCF path  /home/ubuntu/repos/psi_exo_continuation/.venv/lib/python3.10/site-packages/pyscf
+
+[CONFIG] conf_file None
+[INPUT] verbose = 4
+[INPUT] num. atoms = 27
+[INPUT] num. electrons = 100
+[INPUT] charge = 0
+[INPUT] spin (= nelec alpha-beta = 2S) = 0
+[INPUT] symmetry False subgroup None
+[INPUT] Mole.unit = Angstrom
+[INPUT] Symbol           X                Y                Z      unit          X                Y                Z       unit  Magmom
+[INPUT]  1 C     55.270544000000   4.262755000000   5.680257000000 AA  104.446190915723   8.055439486120  10.734130047144 Bohr   0.0
+[INPUT]  2 H     54.877147000000   4.597022000000   4.722801000000 AA  103.702778327497   8.687112568600   8.924800430822 Bohr   0.0
+[INPUT]  3 H     54.492016000000   3.738873000000   6.227101000000 AA  102.974986215417   7.065445984531  11.767515440005 Bohr   0.0
+[INPUT]  4 H     55.589580000000   5.132852000000   6.249765000000 AA  105.049081579599   9.699684517926  11.810344192892 Bohr   0.0
+[INPUT]  5 C     56.438026000000   3.327117000000   5.479598000000 AA  106.652412151082   6.287339914385  10.354939492714 Bohr   0.0
+[INPUT]  6 O     56.456377000000   2.179854000000   5.884916000000 AA  106.687090515194   4.119327051538  11.120879506071 Bohr   0.0
+[INPUT]  7 N     57.473135000000   3.834389000000   4.769303000000 AA  108.608484670155   7.245945065045   9.012676475067 Bohr   0.0
+[INPUT]  8 C     58.701804000000   3.076310000000   4.651374000000 AA  110.930332577898   5.813383374261   8.789822962923 Bohr   0.0
+[INPUT]  9 H     58.460682000000   2.025386000000   4.472632000000 AA  110.474678035290   3.827424836528   8.452049535966 Bohr   0.0
+[INPUT] 10 C     59.520049000000   3.231762000000   5.945040000000 AA  112.476591530693   6.107145079777  11.234497399584 Bohr   0.0
+[INPUT] 11 O     59.507717000000   4.256187000000   6.592850000000 AA  112.453287428124   8.043027764934  12.458680880339 Bohr   0.0
+[INPUT] 12 C     59.427799000000   3.746581000000   3.486774000000 AA  112.302264295701   7.080011993499   6.589047918254 Bohr   0.0
+[INPUT] 13 H     59.091201000000   3.318903000000   2.538911000000 AA  111.666186261625   6.271817703997   4.797846444646 Bohr   0.0
+[INPUT] 14 H     60.508211000000   3.638326000000   3.550827000000 AA  114.343947077395   6.875439691884   6.710090545711 Bohr   0.0
+[INPUT] 15 C     58.987923000000   5.222882000000   3.561246000000 AA  111.471019126932   9.869816560921   6.729779602203 Bohr   0.0
+[INPUT] 16 H     59.727272000000   5.811017000000   4.109435000000 AA  112.868186247403  10.981230635192   7.765706676702 Bohr   0.0
+[INPUT] 17 C     57.652095000000   5.201691000000   4.342160000000 AA  108.946670057407   9.829771374615   8.205493189041 Bohr   0.0
+[INPUT] 18 H     56.828790000000   5.513175000000   3.689255000000 AA  107.390849090422  10.418390826799   6.971681553682 Bohr   0.0
+[INPUT] 19 H     57.695420000000   5.880090000000   5.198606000000 AA  109.028542441754  11.111759687794   9.823941569521 Bohr   0.0
+[INPUT] 20 O     58.894480000000   5.840533000000   2.309133000000 AA  111.294437448675  11.037007791484   4.363628955195 Bohr   0.0
+[INPUT] 21 H     58.250973000000   5.366011000000   1.768122000000 AA  110.078385459434  10.140291171403   3.341266334818 Bohr   0.0
+[INPUT] 22 N     60.290110000000   2.166630000000   6.239595000000 AA  113.931795919901   4.094337313266  11.791125678206 Bohr   0.0
+[INPUT] 23 H     60.177134000000   1.313160000000   5.716597000000 AA  113.718302221252   2.481512757734  10.802802694510 Bohr   0.0
+[INPUT] 24 C     61.108946000000   2.111161000000   7.427441000000 AA  115.479171700836   3.989516094863  14.035829296366 Bohr   0.0
+[INPUT] 25 H     62.138169000000   1.860743000000   7.166100000000 AA  117.424121291939   3.516294658202  13.541966381246 Bohr   0.0
+[INPUT] 26 H     61.078997000000   3.096174000000   7.889735000000 AA  115.422576293131   5.850920893999  14.909438345395 Bohr   0.0
+[INPUT] 27 H     60.725404000000   1.371416000000   8.132425000000 AA  114.754382363568   2.591600642847  15.368055978566 Bohr   0.0
+
+nuclear repulsion = 874.123814931301
+number of shells = 120
+number of NR pGTOs = 410
+number of NR cGTOs = 252
+basis = def2-svp
+ecp = {}
+CPU time:      1391.07
+
+
+******** <class 'pyscf.solvent._attach_solvent.ddCOSMODFRKS'> ********
+method = ddCOSMODFRKS
+initial guess = minao
+damping factor = 0
+level_shift factor = 0
+DIIS = <class 'pyscf.scf.diis.CDIIS'>
+diis_start_cycle = 1
+diis_space = 8
+diis_damp = 0
+SCF conv_tol = 1e-09
+SCF conv_tol_grad = None
+SCF max_cycles = 50
+direct_scf = False
+chkfile to save SCF result = /tmp/tmptyhxw9d4
+max_memory 4000 MB (current use 283 MB)
+XC library pyscf.dft.libxc version 7.1.2
+    S. Lehtola, C. Steigemann, M. J. T. Oliveira, and M. A. L. Marques,  SoftwareX 7, 1–5 (2018)
+XC functionals = b3lyp
+    P. J. Stephens, F. J. Devlin, C. F. Chabalowski, and M. J. Frisch,  J. Phys. Chem. 98, 11623 (1994)
+radial grids: 
+    Treutler-Ahlrichs [JCP 102, 346 (1995); DOI:10.1063/1.469408] (M4) radial grids
+    
+becke partition: Becke, JCP 88, 2547 (1988); DOI:10.1063/1.454033
+pruning grids: <function nwchem_prune at 0x77fbd638caf0>
+grids dens level: 3
+symmetrized grids: False
+atomic radii adjust function: <function treutler_atomic_radii_adjust at 0x77fbd65cf490>
+small_rho_cutoff = 0
+******** <class 'pyscf.solvent.ddcosmo.ddCOSMO'> ********
+lebedev_order = 17 (110 grids per sphere)
+lmax = 6
+eta = 0.1
+eps = 78.3553
+eps_optical = None
+frozen = False
+equilibrium_solvation = False
+radial grids: 
+    Treutler-Ahlrichs [JCP 102, 346 (1995); DOI:10.1063/1.469408] (M4) radial grids
+    
+becke partition: Becke, JCP 88, 2547 (1988); DOI:10.1063/1.454033
+pruning grids: <function nwchem_prune at 0x77fbd638caf0>
+grids dens level: 3
+symmetrized grids: False
+atomic radii adjust function: <function treutler_atomic_radii_adjust at 0x77fbd65cf490>
+Set gradient conv threshold to 3.16228e-05
+Initial guess from minao.
+tot grids = 320312
+******** <class 'pyscf.df.df.DF'> ********
+auxbasis = def2-svp-jkfit
+max_memory = 4000
+tot grids = 320306
+ddCOSMO E_diel = -0.000546525510015742
+Solvent Energy = -0.000546525510015742
+Calc dispersion correction with DFTD3.
+Parameters: xc=b3lyp, version=d3bj, atm=False
+init E= -649.905190117888
+  HOMO = -0.271623990214964  LUMO = -0.047158265289859  gap/eV = 6.10802
+ddCOSMO E_diel = -0.0479690584729882
+Solvent Energy = -0.0479690584729882
+cycle= 1 E= -647.724643500251  delta_E= 2.18  |g|= 1.33  |ddm|= 5.64
+  HOMO = -0.0893026572002853  LUMO = 0.0492079111441588  gap/eV = 3.76906
+ddCOSMO E_diel = -0.0110074819588318
+Solvent Energy = -0.0110074819588318
+cycle= 2 E= -646.699592513711  delta_E= 1.03  |g|= 2.62  |ddm|= 5.04
+  HOMO = -0.216694279405862  LUMO = 0.0320324421939044  gap/eV = 6.76820
+ddCOSMO E_diel = -0.0236220592520069
+Solvent Energy = -0.0236220592520069
+cycle= 3 E= -648.041446053754  delta_E= -1.34  |g|= 0.337  |ddm|=  3.9
+  HOMO = -0.24212558333583  LUMO = 0.0171026995334573  gap/eV = 7.05396
+ddCOSMO E_diel = -0.0193852771324729
+Solvent Energy = -0.0193852771324729
+cycle= 4 E= -648.063890457938  delta_E= -0.0224  |g|= 0.123  |ddm|= 0.434
+  HOMO = -0.239809934467497  LUMO = 0.0172798150416371  gap/eV = 6.99577
+ddCOSMO E_diel = -0.0201406149932142
+Solvent Energy = -0.0201406149932142
+cycle= 5 E= -648.066557429347  delta_E= -0.00267  |g|= 0.0347  |ddm|= 0.123
+  HOMO = -0.238288763156806  LUMO = 0.0204690804309231  gap/eV = 7.04116
+ddCOSMO E_diel = -0.0198719534713983
+Solvent Energy = -0.0198719534713983
+cycle= 6 E= -648.066827129655  delta_E= -0.00027  |g|= 0.00802  |ddm|= 0.0404
+  HOMO = -0.238049516368855  LUMO = 0.0205353785834816  gap/eV = 7.03645
+ddCOSMO E_diel = -0.0198760825103937
+Solvent Energy = -0.0198760825103937
+cycle= 7 E= -648.066837784844  delta_E= -1.07e-05  |g|= 0.00345  |ddm|= 0.00954
+  HOMO = -0.238225513136626  LUMO = 0.0204045695908386  gap/eV = 7.03768
+ddCOSMO E_diel = -0.0198967399702907
+Solvent Energy = -0.0198967399702907
+cycle= 8 E= -648.06683992323  delta_E= -2.14e-06  |g|= 0.00105  |ddm|= 0.00401
+  HOMO = -0.238248169931108  LUMO = 0.0203777123016269  gap/eV = 7.03757
+ddCOSMO E_diel = -0.0199039926233523
+Solvent Energy = -0.0199039926233523
+cycle= 9 E= -648.06684012054  delta_E= -1.97e-07  |g|= 0.00036  |ddm|= 0.00154
+  HOMO = -0.238235314707199  LUMO = 0.020392295036781  gap/eV = 7.03762
+ddCOSMO E_diel = -0.0199045538331809
+Solvent Energy = -0.0199045538331809
+cycle= 10 E= -648.066840148449  delta_E= -2.79e-08  |g|= 6.62e-05  |ddm|= 0.000415
+  HOMO = -0.238235649218772  LUMO = 0.0203902110394671  gap/eV = 7.03757
+ddCOSMO E_diel = -0.0199049119594907
+Solvent Energy = -0.0199049119594907
+cycle= 11 E= -648.066840148963  delta_E= -5.14e-10  |g|= 4.62e-05  |ddm|= 0.00013
+  HOMO = -0.238237273405415  LUMO = 0.0203890734045071  gap/eV = 7.03758
+ddCOSMO E_diel = -0.0199049676521777
+Solvent Energy = -0.0199049676521777
+cycle= 12 E= -648.066840149404  delta_E= -4.42e-10  |g|= 6.64e-06  |ddm|= 4.41e-05
+  HOMO = -0.238236257188147  LUMO = 0.020389646205905  gap/eV = 7.03757
+ddCOSMO E_diel = -0.0199049034869651
+Solvent Energy = -0.0199049034869651
+Extra cycle  E= -648.066840149395  delta_E= 9.32e-12  |g|= 9.33e-06  |ddm|= 1.6e-05
+converged SCF energy = -648.066840149395

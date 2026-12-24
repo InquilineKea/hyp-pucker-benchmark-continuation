@@ -1,0 +1,377 @@
+{
+ "convention": "endo = chi2 < 0; dG = -kT ln(p_endo/p_exo), kT = 0.5962 kcal/mol",
+ "discard_ps": 1000.0,
+ "dft_reference": {
+  "source": "psi_exo_continuation/results/cosmo_pucker_analysis.json and PR results/qm_vs_mm.json (mm_minima)",
+  "scan": [
+   {
+    "index": 2,
+    "chi2": -45.0,
+    "gas_rel_kcal": 0.8138869537802383,
+    "water_rel_kcal": 0.379861275491877
+   },
+   {
+    "index": 3,
+    "chi2": -37.5,
+    "gas_rel_kcal": 0.01132158975694294,
+    "water_rel_kcal": -0.34412722237630977
+   },
+   {
+    "index": 4,
+    "chi2": -30.0,
+    "gas_rel_kcal": 0.4625886995279725,
+    "water_rel_kcal": 0.2764528614734402
+   },
+   {
+    "index": 5,
+    "chi2": -22.5,
+    "gas_rel_kcal": 1.3333387126011804,
+    "water_rel_kcal": 1.244991454619213
+   },
+   {
+    "index": 6,
+    "chi2": -15.0,
+    "gas_rel_kcal": 2.1052879663315585,
+    "water_rel_kcal": 2.045527632553429
+   },
+   {
+    "index": 7,
+    "chi2": -7.5,
+    "gas_rel_kcal": 2.483289524518331,
+    "water_rel_kcal": 2.511837304986709
+   },
+   {
+    "index": 8,
+    "chi2": 0.0,
+    "gas_rel_kcal": 2.416468245733468,
+    "water_rel_kcal": 2.5545508912503814
+   },
+   {
+    "index": 9,
+    "chi2": 7.5,
+    "gas_rel_kcal": 1.9364046370824146,
+    "water_rel_kcal": 2.120273225486022
+   },
+   {
+    "index": 10,
+    "chi2": 15.0,
+    "gas_rel_kcal": 1.2078015366354398,
+    "water_rel_kcal": 1.3915292383815472
+   },
+   {
+    "index": 11,
+    "chi2": 22.5,
+    "gas_rel_kcal": 0.45270625721028984,
+    "water_rel_kcal": 0.6179225205137532
+   },
+   {
+    "index": 12,
+    "chi2": 30.0,
+    "gas_rel_kcal": -0.006959429372557591,
+    "water_rel_kcal": -0.017650723276248073
+   },
+   {
+    "index": 13,
+    "chi2": 37.5,
+    "gas_rel_kcal": 0.03755324369635079,
+    "water_rel_kcal": -0.12164824610457775
+   },
+   {
+    "index": 14,
+    "chi2": 45.0,
+    "gas_rel_kcal": 1.0505705547023332,
+    "water_rel_kcal": 0.8242463192285091
+   }
+  ],
+  "gas_endo_minus_exo": 0.06103202171233967,
+  "water_endo_minus_exo": -0.24872336539407489,
+  "gas_barrier": 2.416468245733468,
+  "water_barrier": 2.5545508912503814,
+  "mm_gas_endo_minus_exo": {
+   "ff99SB": 0.5741920563999933,
+   "ff14SB": null,
+   "ff19SB": null,
+   "C36m": 4.2548292753515575,
+   "C36mGP": 3.7436662584254456
+  },
+  "mm_minima_raw": {
+   "ff99SB": {
+    "endo_minus_exo": 0.5741920563999933,
+    "chi2_exo": 31.21413988509455,
+    "chi2_endo": -30.77159254966457,
+    "endo_basin_exists": true
+   },
+   "ff14SB": {
+    "endo_minus_exo": -1.9202017159658524e-07,
+    "chi2_exo": 31.10639546155948,
+    "chi2_endo": 31.106575241930646,
+    "endo_basin_exists": false
+   },
+   "ff19SB": {
+    "endo_minus_exo": 4.0042449267474467e-07,
+    "chi2_exo": 31.956271976031037,
+    "chi2_endo": 31.956247102448266,
+    "endo_basin_exists": false
+   },
+   "C36m": {
+    "endo_minus_exo": 4.2548292753515575,
+    "chi2_exo": 36.96139158362231,
+    "chi2_endo": -36.59269777838925,
+    "endo_basin_exists": true
+   },
+   "C36mGP": {
+    "endo_minus_exo": 3.7436662584254456,
+    "chi2_exo": 36.77490032136486,
+    "chi2_endo": -36.12108502091623,
+    "endo_basin_exists": true
+   }
+  }
+ },
+ "force_fields": {
+  "ff99SB": {
+   "runs": {
+    "dipeptide_seed1": {
+     "ns_analysed": 19.0,
+     "start_chi2": 34.60244883909258,
+     "endo": 0.5334526315789474,
+     "endo_se_block": 0.010468705508029653,
+     "endo_first_half": 0.5320631578947368,
+     "endo_second_half": 0.5348421052631579,
+     "n_transitions": 811,
+     "transitions_per_ns": 42.68421052631579,
+     "cis_amide_frames": 0,
+     "water": "tip3p",
+     "platform": "CUDA"
+    },
+    "dipeptide_endo_seed2": {
+     "ns_analysed": 19.0,
+     "start_chi2": -19.770315209222073,
+     "endo": 0.49513684210526315,
+     "endo_se_block": 0.01887488931355502,
+     "endo_first_half": 0.5068421052631579,
+     "endo_second_half": 0.48343157894736843,
+     "n_transitions": 804,
+     "transitions_per_ns": 42.31578947368421,
+     "cis_amide_frames": 0,
+     "water": "tip3p",
+     "platform": "CUDA"
+    }
+   },
+   "endo": 0.5142947368421052,
+   "endo_se": 0.019157894736842124,
+   "start_agreement": 0.03831578947368425,
+   "dG_endo_minus_exo_kcal": -0.034097163482148404,
+   "dG_range_kcal": [
+    -0.07989199781483691,
+    0.01159727048337596
+   ],
+   "n_transitions": 1615,
+   "ns_analysed": 38.0,
+   "pmf_barrier_from_exo_kcal": 1.8229443143043254,
+   "phi_mean_exo": -63.05972588048073,
+   "phi_mean_endo": -72.47714036950798,
+   "pr_short_md": {
+    "endo": 0.63,
+    "ps": 300.0,
+    "n_transitions": 14
+   },
+   "mm_gas_minima_endo_minus_exo_kcal": 0.5741920563999933
+  },
+  "ff14SB": {
+   "runs": {
+    "dipeptide_seed1": {
+     "ns_analysed": 19.0,
+     "start_chi2": -23.16442040133678,
+     "endo": 0.04925263157894737,
+     "endo_se_block": 0.00249031117300249,
+     "endo_first_half": 0.047031578947368424,
+     "endo_second_half": 0.05147368421052632,
+     "n_transitions": 416,
+     "transitions_per_ns": 21.894736842105264,
+     "cis_amide_frames": 0,
+     "water": "tip3p",
+     "platform": "CUDA"
+    },
+    "dipeptide_endo_seed2": {
+     "ns_analysed": 19.0,
+     "start_chi2": 26.075427934679976,
+     "endo": 0.04901052631578948,
+     "endo_se_block": 0.003080901564075411,
+     "endo_first_half": 0.04547368421052632,
+     "endo_second_half": 0.052547368421052634,
+     "n_transitions": 370,
+     "transitions_per_ns": 19.473684210526315,
+     "cis_amide_frames": 0,
+     "water": "tip3p",
+     "platform": "CUDA"
+    }
+   },
+   "endo": 0.04913157894736842,
+   "endo_se": 0.001980757695043954,
+   "start_agreement": 0.00024210526315789072,
+   "dG_endo_minus_exo_kcal": 1.7663504356716235,
+   "dG_range_kcal": [
+    1.7415446543206148,
+    1.7921233764572173
+   ],
+   "n_transitions": 786,
+   "ns_analysed": 38.0,
+   "pmf_barrier_from_exo_kcal": 2.569713028075781,
+   "phi_mean_exo": -61.49399057549186,
+   "phi_mean_endo": -71.48370619229513,
+   "pr_short_md": {
+    "endo": 0.028666666666666667,
+    "ps": 300.0,
+    "n_transitions": 6
+   },
+   "mm_gas_minima_endo_minus_exo_kcal": null
+  },
+  "ff19SB": {
+   "runs": {
+    "dipeptide_seed1": {
+     "ns_analysed": 19.0,
+     "start_chi2": 22.825761876049025,
+     "endo": 0.0396,
+     "endo_se_block": 0.004395352760005465,
+     "endo_first_half": 0.04248421052631579,
+     "endo_second_half": 0.03671578947368421,
+     "n_transitions": 214,
+     "transitions_per_ns": 11.263157894736842,
+     "cis_amide_frames": 0,
+     "water": "opc",
+     "platform": "CUDA"
+    },
+    "dipeptide_endo_seed2": {
+     "ns_analysed": 19.0,
+     "start_chi2": 40.860603486108694,
+     "endo": 0.029494736842105265,
+     "endo_se_block": 0.0025747214451586893,
+     "endo_first_half": 0.02728421052631579,
+     "endo_second_half": 0.031705263157894736,
+     "n_transitions": 206,
+     "transitions_per_ns": 10.842105263157896,
+     "cis_amide_frames": 0,
+     "water": "opc",
+     "platform": "CUDA"
+    }
+   },
+   "endo": 0.03454736842105263,
+   "endo_se": 0.005052631578947369,
+   "start_agreement": 0.010105263157894739,
+   "dG_endo_minus_exo_kcal": 1.9853752718473852,
+   "dG_range_kcal": [
+    1.9008724498675427,
+    2.0827518482339475
+   ],
+   "n_transitions": 420,
+   "ns_analysed": 38.0,
+   "pmf_barrier_from_exo_kcal": 2.8388545383845996,
+   "phi_mean_exo": -57.42277086445239,
+   "phi_mean_endo": -68.81072831282194,
+   "pr_short_md": {
+    "endo": 0.01,
+    "ps": 200.0,
+    "n_transitions": 2
+   },
+   "mm_gas_minima_endo_minus_exo_kcal": null
+  },
+  "C36m": {
+   "runs": {
+    "dipeptide_seed1": {
+     "ns_analysed": 19.0,
+     "start_chi2": 31.881849785319577,
+     "endo": 0.0,
+     "endo_se_block": 0.0,
+     "endo_first_half": 0.0,
+     "endo_second_half": 0.0,
+     "n_transitions": 0,
+     "transitions_per_ns": 0.0,
+     "cis_amide_frames": 0,
+     "water": "charmm-tip3p",
+     "platform": "CUDA"
+    },
+    "dipeptide_endo_seed2": {
+     "ns_analysed": 19.0,
+     "start_chi2": 39.97669101909529,
+     "endo": 0.007705263157894737,
+     "endo_se_block": 0.005432635102901758,
+     "endo_first_half": 0.0010736842105263159,
+     "endo_second_half": 0.014336842105263158,
+     "n_transitions": 6,
+     "transitions_per_ns": 0.3157894736842105,
+     "cis_amide_frames": 0,
+     "water": "charmm-tip3p",
+     "platform": "CUDA"
+    }
+   },
+   "endo": 0.0038526315789473684,
+   "endo_se": 0.0038526315789473684,
+   "start_agreement": 0.007705263157894737,
+   "dG_endo_minus_exo_kcal": 3.311758359023194,
+   "dG_range_kcal": [
+    2.8962207406419074,
+    8.23627117115244
+   ],
+   "n_transitions": 6,
+   "ns_analysed": 38.0,
+   "pmf_barrier_from_exo_kcal": null,
+   "phi_mean_exo": -46.236991631093495,
+   "phi_mean_endo": -62.94674054666953,
+   "pr_short_md": {
+    "endo": 0.0,
+    "ps": 200.0,
+    "n_transitions": 0
+   },
+   "mm_gas_minima_endo_minus_exo_kcal": 4.2548292753515575
+  },
+  "C36mGP": {
+   "runs": {
+    "dipeptide_seed1": {
+     "ns_analysed": 19.0,
+     "start_chi2": 35.85098239379727,
+     "endo": 0.0052210526315789475,
+     "endo_se_block": 0.0051742954431819345,
+     "endo_first_half": 4.210526315789474e-05,
+     "endo_second_half": 0.0104,
+     "n_transitions": 2,
+     "transitions_per_ns": 0.10526315789473684,
+     "cis_amide_frames": 0,
+     "water": "charmm-tip3p",
+     "platform": "CUDA"
+    },
+    "dipeptide_endo_seed2": {
+     "ns_analysed": 19.0,
+     "start_chi2": 36.47596315886586,
+     "endo": 0.010926315789473685,
+     "endo_se_block": 0.006477744174528914,
+     "endo_first_half": 0.002126315789473684,
+     "endo_second_half": 0.019726315789473686,
+     "n_transitions": 8,
+     "transitions_per_ns": 0.42105263157894735,
+     "cis_amide_frames": 0,
+     "water": "charmm-tip3p",
+     "platform": "CUDA"
+    }
+   },
+   "endo": 0.008073684210526316,
+   "endo_se": 0.0041453137071872075,
+   "start_agreement": 0.0057052631578947376,
+   "dG_endo_minus_exo_kcal": 2.868154877932001,
+   "dG_range_kcal": [
+    2.618619762581807,
+    3.300106803520933
+   ],
+   "n_transitions": 10,
+   "ns_analysed": 38.0,
+   "pmf_barrier_from_exo_kcal": 6.086705941476751,
+   "phi_mean_exo": -59.77611537453767,
+   "phi_mean_endo": -72.54086537607957,
+   "pr_short_md": {
+    "endo": 0.0,
+    "ps": 200.0,
+    "n_transitions": 0
+   },
+   "mm_gas_minima_endo_minus_exo_kcal": 3.7436662584254456
+  }
+ }
+}
