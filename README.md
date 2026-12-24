@@ -5,6 +5,10 @@ Completed and extended results for the unfinished hydroxyproline force-field ben
 (head `acfbfe1d`, directory `hyp-forcefield-benchmark`). The original PR is untouched; everything here is a
 separate continuation with its own incremental records, raw logs and failure files.
 
+> **Corrected 24 December 2026.** This README first said that ff99SB's 51% endo matches NMR. It does not. The NMR
+> reference in `md-pucker/inputs/md_summary.json` is 6% endo for hydroxyproline in the triple helix (`hyp_endo_exp`);
+> 58% is proline's value (`pro_endo_exp`). No data or analysis changed.
+
 ## What this adds
 
 **1. Complete quantum-chemistry ledger (73/73 planned jobs, zero failures)** — `dft-continuation/`
@@ -21,9 +25,11 @@ separate continuation with its own incremental records, raw logs and failure fil
   started from exo and endo pucker states, each in its validated water model, using the PR's exact model
   physics (300 K LangevinMiddle 1/ps, 4 fs with 3 amu hydrogens, 1 bar MC barostat, PME).
 - ~100x the sampling of the original benchmark's 0.2-0.3 ns runs; CPU-vs-CUDA energy agreement ~2 ppm.
-- Central result: the endo over-penalization persists identically in explicit water — it is intrinsic to the
-  force fields, not a solvation or sampling artifact. ff99SB (the oldest) is the only force field whose
-  solvated pucker thermodynamics match DFT and NMR (51% endo). CHARMM rings are additionally kinetically
+- Central result: the force fields' endo penalty relative to DFT persists in explicit water, so it is built into the
+  force fields and is not a solvation or sampling artifact. The two references disagree about which side is right:
+  ff99SB (51% endo) matches the DFT, while ff14SB (4.9%) and ff19SB (3.5%) are close to NMR (6% endo, about
+  +1.6 kcal/mol). The NMR value is for the triple helix and these runs are of the isolated dipeptide, so that
+  comparison is approximate. CHARMM rings are additionally kinetically
   frozen (6-10 transitions in 38 ns vs 420-1615 for the Amber force fields).
 
 ## Key numbers
@@ -35,6 +41,8 @@ separate continuation with its own incremental records, raw logs and failure fil
 | ff19SB | 3.5 +/- 0.5 | +1.99 | 420 | n/a (no endo basin) |
 | CHARMM36m | 0.4 (under-sampled) | +3.3 (large error) | 6 | +4.25 |
 | CHARMM36mGP | 0.8 (under-sampled) | +2.9 | 10 | +3.74 |
+
+NMR reference (triple helix, as used by Pantelopulos & Best 2025): 6% endo for hydroxyproline.
 
 DFT reference: endo-exo = +0.06 kcal/mol (gas), -0.25 kcal/mol (ddCOSMO water). These are electronic energy
 differences of minima — a different observable from solvated free energies; compared qualitatively, never mixed.
