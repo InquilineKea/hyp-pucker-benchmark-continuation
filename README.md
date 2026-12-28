@@ -53,7 +53,7 @@ about right for populations. CHARMM36m/36mGP over-stabilise exo by a further 1-1
 have a 5-6 kcal/mol barrier that freezes the ring; C36m also gets Pro wrong in the helix (17 % endo vs 58 %).
 
 Reproduce: `cd md-pucker && ./reproduce.sh` (now also re-runs the follow-up analyses; needs the raw trajectories from
-the `v1.1-followups` release unpacked into `md-pucker/`) and `cd dft-followups && ./reproduce.sh`.
+the `v1.1-followups` release: `tar xzf hyp_followups_raw_md.tar.gz --strip-components=1 -C md-pucker`) and `cd dft-followups && ./reproduce.sh`.
 
 ## Key numbers (original continuation)
 
