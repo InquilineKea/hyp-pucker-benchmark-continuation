@@ -24,6 +24,8 @@ import openmm  # noqa: E402
 import openmm.app as app  # noqa: E402
 import openmm.unit as u  # noqa: E402
 from hypbench import ffreg, md  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "src"))
+import extra_systems  # noqa: E402,F401  (Pro dipeptide systems)
 
 CHUNK_PS, EQUIL_PS = 100.0, 100.0
 

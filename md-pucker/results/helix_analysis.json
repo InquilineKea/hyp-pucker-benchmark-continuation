@@ -1,0 +1,506 @@
+{
+ "equilibrium": {
+  "ff99SB": {
+   "ns_analysed": 18.0,
+   "HYP_interior_endo": 0.29862037037037037,
+   "HYP_interior_endo_se": 0.010316106375685455,
+   "HYP_interior_transitions_per_residue_per_ns": 53.583333333333336,
+   "HYP_interior_phi": -60.213565826416016,
+   "HYP_interior_psi_circmean": 148.78587341308594,
+   "HYP_terminal_endo": 0.4088425925925926,
+   "HYP_terminal_endo_se": 0.007232506922126013,
+   "HYP_terminal_transitions_per_residue_per_ns": 53.55555555555556,
+   "HYP_terminal_phi": -63.953392028808594,
+   "HYP_terminal_psi_circmean": 152.6068878173828,
+   "HYP_interior_endo_per_residue": [
+    0.2885,
+    0.314,
+    0.29544444444444445,
+    0.2783333333333333,
+    0.3156111111111111,
+    0.29983333333333334
+   ],
+   "PRO_interior_endo": 0.5538055555555556,
+   "PRO_interior_endo_se": 0.004926263564034297,
+   "PRO_interior_transitions_per_residue_per_ns": 60.02777777777778,
+   "PRO_interior_phi": -69.7950439453125,
+   "PRO_interior_psi_circmean": 158.6349639892578,
+   "PRO_terminal_endo": 0.5023888888888889,
+   "PRO_terminal_endo_se": 0.005578126987248587,
+   "PRO_terminal_transitions_per_residue_per_ns": 83.88888888888889,
+   "PRO_terminal_phi": -68.63907623291016,
+   "PRO_terminal_psi_circmean": 153.34300231933594,
+   "PRO_interior_endo_per_residue": [
+    0.5715,
+    0.5475555555555556,
+    0.5623333333333334,
+    0.5593333333333333,
+    0.5447777777777778,
+    0.5373333333333333
+   ],
+   "hbonds_frame0": 10,
+   "hbonds_mean": 10.587555555555555,
+   "hbonds_last_ns": 10.796,
+   "end_to_end_mean_nm": 2.6099343381060494,
+   "HYP_interior_dG_endo_minus_exo": 0.5090478811701664
+  },
+  "ff14SB": {
+   "ns_analysed": 18.0,
+   "HYP_interior_endo": 0.02472222222222222,
+   "HYP_interior_endo_se": 0.0006984452653943001,
+   "HYP_interior_transitions_per_residue_per_ns": 19.814814814814817,
+   "HYP_interior_phi": -58.4568977355957,
+   "HYP_interior_psi_circmean": 148.1446990966797,
+   "HYP_terminal_endo": 0.03971296296296296,
+   "HYP_terminal_endo_se": 0.003029699809021454,
+   "HYP_terminal_transitions_per_residue_per_ns": 26.657407407407405,
+   "HYP_terminal_phi": -60.619956970214844,
+   "HYP_terminal_psi_circmean": 149.6271514892578,
+   "HYP_interior_endo_per_residue": [
+    0.019944444444444445,
+    0.02677777777777778,
+    0.029611111111111112,
+    0.025388888888888888,
+    0.022555555555555554,
+    0.024055555555555556
+   ],
+   "PRO_interior_endo": 0.5060648148148148,
+   "PRO_interior_endo_se": 0.006995761013187548,
+   "PRO_interior_transitions_per_residue_per_ns": 41.4537037037037,
+   "PRO_interior_phi": -68.51741790771484,
+   "PRO_interior_psi_circmean": 158.7720489501953,
+   "PRO_terminal_endo": 0.45371296296296293,
+   "PRO_terminal_endo_se": 0.007066573005823912,
+   "PRO_terminal_transitions_per_residue_per_ns": 60.74074074074073,
+   "PRO_terminal_phi": -67.15751647949219,
+   "PRO_terminal_psi_circmean": 153.07766723632812,
+   "PRO_interior_endo_per_residue": [
+    0.5034444444444445,
+    0.4802777777777778,
+    0.5065555555555555,
+    0.5398888888888889,
+    0.4996111111111111,
+    0.5066111111111111
+   ],
+   "hbonds_frame0": 10,
+   "hbonds_mean": 10.768944444444445,
+   "hbonds_last_ns": 10.85,
+   "end_to_end_mean_nm": 2.587899643500646,
+   "HYP_interior_dG_endo_minus_exo": 2.190904328079422
+  },
+  "ff19SB": {
+   "ns_analysed": 18.0,
+   "HYP_interior_endo": 0.01224074074074074,
+   "HYP_interior_endo_se": 0.0006212128055620224,
+   "HYP_interior_transitions_per_residue_per_ns": 9.898148148148147,
+   "HYP_interior_phi": -53.7857551574707,
+   "HYP_interior_psi_circmean": 144.59292602539062,
+   "HYP_terminal_endo": 0.020324074074074074,
+   "HYP_terminal_endo_se": 0.0010030816714037662,
+   "HYP_terminal_transitions_per_residue_per_ns": 13.203703703703702,
+   "HYP_terminal_phi": -55.418907165527344,
+   "HYP_terminal_psi_circmean": 147.8431396484375,
+   "HYP_interior_endo_per_residue": [
+    0.013777777777777778,
+    0.012555555555555556,
+    0.009444444444444445,
+    0.01161111111111111,
+    0.012944444444444444,
+    0.013111111111111112
+   ],
+   "PRO_interior_endo": 0.4627777777777778,
+   "PRO_interior_endo_se": 0.006782848234947217,
+   "PRO_interior_transitions_per_residue_per_ns": 34.81481481481481,
+   "PRO_interior_phi": -68.12381744384766,
+   "PRO_interior_psi_circmean": 154.73736572265625,
+   "PRO_terminal_endo": 0.43632407407407403,
+   "PRO_terminal_endo_se": 0.005617594958151983,
+   "PRO_terminal_transitions_per_residue_per_ns": 53.02777777777778,
+   "PRO_terminal_phi": -67.02837371826172,
+   "PRO_terminal_psi_circmean": 149.28968811035156,
+   "PRO_interior_endo_per_residue": [
+    0.42377777777777775,
+    0.45755555555555555,
+    0.42077777777777775,
+    0.4767777777777778,
+    0.5102222222222222,
+    0.4875555555555556
+   ],
+   "hbonds_frame0": 11,
+   "hbonds_mean": 10.758277777777778,
+   "hbonds_last_ns": 10.918,
+   "end_to_end_mean_nm": 2.5766066347493064,
+   "HYP_interior_dG_endo_minus_exo": 2.6175467567877506
+  },
+  "C36m": {
+   "ns_analysed": 18.0,
+   "HYP_interior_endo": 0.0025185185185185185,
+   "HYP_interior_endo_se": 0.0011238162496435805,
+   "HYP_interior_transitions_per_residue_per_ns": 0.1111111111111111,
+   "HYP_interior_phi": -42.59225082397461,
+   "HYP_interior_psi_circmean": 137.3930206298828,
+   "HYP_terminal_endo": 0.00825,
+   "HYP_terminal_endo_se": 0.0021391253677193163,
+   "HYP_terminal_transitions_per_residue_per_ns": 0.39814814814814814,
+   "HYP_terminal_phi": -46.269100189208984,
+   "HYP_terminal_psi_circmean": 137.6246795654297,
+   "HYP_interior_endo_per_residue": [
+    0.013277777777777777,
+    0.0002777777777777778,
+    0.0,
+    0.0,
+    0.0,
+    0.0015555555555555555
+   ],
+   "PRO_interior_endo": 0.16848148148148148,
+   "PRO_interior_endo_se": 0.0029603692351175452,
+   "PRO_interior_transitions_per_residue_per_ns": 12.824074074074074,
+   "PRO_interior_phi": -54.35171890258789,
+   "PRO_interior_psi_circmean": 149.99725341796875,
+   "PRO_terminal_endo": 0.16297222222222219,
+   "PRO_terminal_endo_se": 0.00415400132683171,
+   "PRO_terminal_transitions_per_residue_per_ns": 18.194444444444443,
+   "PRO_terminal_phi": -53.68125915527344,
+   "PRO_terminal_psi_circmean": 145.1344757080078,
+   "PRO_interior_endo_per_residue": [
+    0.13916666666666666,
+    0.16011111111111112,
+    0.18516666666666667,
+    0.18977777777777777,
+    0.18355555555555556,
+    0.15311111111111111
+   ],
+   "hbonds_frame0": 11,
+   "hbonds_mean": 10.507555555555555,
+   "hbonds_last_ns": 10.699,
+   "end_to_end_mean_nm": 2.4814810013771056,
+   "HYP_interior_dG_endo_minus_exo": 3.565975803076777
+  },
+  "C36mGP": {
+   "ns_analysed": 18.0,
+   "HYP_interior_endo": 0.013314814814814814,
+   "HYP_interior_endo_se": 0.0014610629950299254,
+   "HYP_interior_transitions_per_residue_per_ns": 0.5555555555555556,
+   "HYP_interior_phi": -54.62368392944336,
+   "HYP_interior_psi_circmean": 147.21493530273438,
+   "HYP_terminal_endo": 0.02561111111111111,
+   "HYP_terminal_endo_se": 0.004595977695108724,
+   "HYP_terminal_transitions_per_residue_per_ns": 0.9629629629629629,
+   "HYP_terminal_phi": -57.381202697753906,
+   "HYP_terminal_psi_circmean": 150.08351135253906,
+   "HYP_interior_endo_per_residue": [
+    0.018555555555555554,
+    0.0033333333333333335,
+    0.018277777777777778,
+    0.00011111111111111112,
+    0.024,
+    0.01561111111111111
+   ],
+   "PRO_interior_endo": 0.43554629629629626,
+   "PRO_interior_endo_se": 0.005556965870373801,
+   "PRO_interior_transitions_per_residue_per_ns": 18.49074074074074,
+   "PRO_interior_phi": -67.5992202758789,
+   "PRO_interior_psi_circmean": 161.62655639648438,
+   "PRO_terminal_endo": 0.43775,
+   "PRO_terminal_endo_se": 0.017056955948460115,
+   "PRO_terminal_transitions_per_residue_per_ns": 24.657407407407405,
+   "PRO_terminal_phi": -67.1980972290039,
+   "PRO_terminal_psi_circmean": 155.84898376464844,
+   "PRO_interior_endo_per_residue": [
+    0.43472222222222223,
+    0.37922222222222224,
+    0.4651666666666667,
+    0.45694444444444443,
+    0.4558333333333333,
+    0.42138888888888887
+   ],
+   "hbonds_frame0": 11,
+   "hbonds_mean": 9.885277777777778,
+   "hbonds_last_ns": 9.938,
+   "end_to_end_mean_nm": 2.5246220150523717,
+   "HYP_interior_dG_endo_minus_exo": 2.566756506314418
+  }
+ },
+ "pulling": {
+  "ff99SB": {
+   "L0_nm": 2.604815839730421,
+   "rate_nm_per_ns": 0.05,
+   "bins": [
+    {
+     "strain": 0.007843574610125217,
+     "force_pN": 49.1419088652402,
+     "hbonds": 10.7445,
+     "HYP_interior_endo": 0.2856666666666667,
+     "PRO_interior_endo": 0.5844166666666667,
+     "HYP_interior_phi": -60.670406341552734,
+     "PRO_interior_phi": -70.28618621826172,
+     "HYP_interior_chi2_exo_mean": 28.76530647277832
+    },
+    {
+     "strain": 0.01838992726362317,
+     "force_pN": 169.5787056640249,
+     "hbonds": 10.405,
+     "HYP_interior_endo": 0.32075,
+     "PRO_interior_endo": 0.56925,
+     "HYP_interior_phi": -61.77067565917969,
+     "PRO_interior_phi": -70.81922912597656,
+     "HYP_interior_chi2_exo_mean": 28.66280746459961
+    },
+    {
+     "strain": 0.03149242718405578,
+     "force_pN": 278.9591407879215,
+     "hbonds": 10.7915,
+     "HYP_interior_endo": 0.3495,
+     "PRO_interior_endo": 0.601,
+     "HYP_interior_phi": -63.302425384521484,
+     "PRO_interior_phi": -71.62859344482422,
+     "HYP_interior_chi2_exo_mean": 28.52402687072754
+    },
+    {
+     "strain": 0.05013006148326731,
+     "force_pN": 364.39790071863706,
+     "hbonds": 10.791,
+     "HYP_interior_endo": 0.396,
+     "PRO_interior_endo": 0.6261666666666666,
+     "HYP_interior_phi": -64.86630249023438,
+     "PRO_interior_phi": -72.38424682617188,
+     "HYP_interior_chi2_exo_mean": 28.073287963867188
+    },
+    {
+     "strain": 0.06194428325989982,
+     "force_pN": 479.35065527809917,
+     "hbonds": 10.732,
+     "HYP_interior_endo": 0.3845,
+     "PRO_interior_endo": 0.6680833333333334,
+     "HYP_interior_phi": -65.66766357421875,
+     "PRO_interior_phi": -73.72097778320312,
+     "HYP_interior_chi2_exo_mean": 27.73680305480957
+    }
+   ]
+  },
+  "ff14SB": {
+   "L0_nm": 2.6052389869890082,
+   "rate_nm_per_ns": 0.05,
+   "bins": [
+    {
+     "strain": 0.005957793632857105,
+     "force_pN": 57.294481329893685,
+     "hbonds": 10.8725,
+     "HYP_interior_endo": 0.030916666666666665,
+     "PRO_interior_endo": 0.502,
+     "HYP_interior_phi": -59.20220947265625,
+     "PRO_interior_phi": -68.71308898925781,
+     "HYP_interior_chi2_exo_mean": 29.115127563476562
+    },
+    {
+     "strain": 0.019037114994080236,
+     "force_pN": 166.76598279080594,
+     "hbonds": 10.399,
+     "HYP_interior_endo": 0.026083333333333333,
+     "PRO_interior_endo": 0.5670833333333334,
+     "HYP_interior_phi": -59.919517517089844,
+     "PRO_interior_phi": -69.5052490234375,
+     "HYP_interior_chi2_exo_mean": 28.93851089477539
+    },
+    {
+     "strain": 0.027647451251661338,
+     "force_pN": 295.57077656210623,
+     "hbonds": 10.855,
+     "HYP_interior_endo": 0.033916666666666664,
+     "PRO_interior_endo": 0.5330833333333334,
+     "HYP_interior_phi": -60.22767639160156,
+     "PRO_interior_phi": -70.25611114501953,
+     "HYP_interior_chi2_exo_mean": 28.98578643798828
+    },
+    {
+     "strain": 0.04359775886576574,
+     "force_pN": 392.622094209735,
+     "hbonds": 10.795,
+     "HYP_interior_endo": 0.02575,
+     "PRO_interior_endo": 0.5911666666666666,
+     "HYP_interior_phi": -61.33237075805664,
+     "PRO_interior_phi": -70.95073699951172,
+     "HYP_interior_chi2_exo_mean": 28.71938133239746
+    },
+    {
+     "strain": 0.058061995112394606,
+     "force_pN": 496.1023104719707,
+     "hbonds": 10.8715,
+     "HYP_interior_endo": 0.03866666666666667,
+     "PRO_interior_endo": 0.6588333333333334,
+     "HYP_interior_phi": -62.158592224121094,
+     "PRO_interior_phi": -71.86225128173828,
+     "HYP_interior_chi2_exo_mean": 28.209936141967773
+    }
+   ]
+  },
+  "ff19SB": {
+   "L0_nm": 2.553124222058394,
+   "rate_nm_per_ns": 0.05,
+   "bins": [
+    {
+     "strain": 0.01386938267182091,
+     "force_pN": 24.268365599561953,
+     "hbonds": 10.323,
+     "HYP_interior_endo": 0.01175,
+     "PRO_interior_endo": 0.49191666666666667,
+     "HYP_interior_phi": -54.28082275390625,
+     "PRO_interior_phi": -67.6644058227539,
+     "HYP_interior_chi2_exo_mean": 30.45933723449707
+    },
+    {
+     "strain": 0.02311695555075993,
+     "force_pN": 151.11668025161387,
+     "hbonds": 10.5895,
+     "HYP_interior_endo": 0.011333333333333334,
+     "PRO_interior_endo": 0.47758333333333336,
+     "HYP_interior_phi": -54.533302307128906,
+     "PRO_interior_phi": -69.27949523925781,
+     "HYP_interior_chi2_exo_mean": 30.54399871826172
+    },
+    {
+     "strain": 0.03735729248509881,
+     "force_pN": 256.7978476818955,
+     "hbonds": 10.9105,
+     "HYP_interior_endo": 0.0185,
+     "PRO_interior_endo": 0.50625,
+     "HYP_interior_phi": -55.96994400024414,
+     "PRO_interior_phi": -68.49728393554688,
+     "HYP_interior_chi2_exo_mean": 30.443737030029297
+    },
+    {
+     "strain": 0.04816029155894079,
+     "force_pN": 377.05183204018954,
+     "hbonds": 10.913,
+     "HYP_interior_endo": 0.016916666666666667,
+     "PRO_interior_endo": 0.49483333333333335,
+     "HYP_interior_phi": -56.349525451660156,
+     "PRO_interior_phi": -69.24990844726562,
+     "HYP_interior_chi2_exo_mean": 30.353803634643555
+    },
+    {
+     "strain": 0.057102646728026625,
+     "force_pN": 505.19413698048,
+     "hbonds": 10.918,
+     "HYP_interior_endo": 0.012083333333333333,
+     "PRO_interior_endo": 0.5223333333333333,
+     "HYP_interior_phi": -56.67502212524414,
+     "PRO_interior_phi": -71.51582336425781,
+     "HYP_interior_chi2_exo_mean": 29.942861557006836
+    }
+   ]
+  },
+  "C36m": {
+   "L0_nm": 2.473116670621589,
+   "rate_nm_per_ns": 0.05,
+   "bins": [
+    {
+     "strain": 0.008203504834948215,
+     "force_pN": 49.3791050811085,
+     "hbonds": 10.6065,
+     "HYP_interior_endo": 0.0,
+     "PRO_interior_endo": 0.15991666666666668,
+     "HYP_interior_phi": -43.009647369384766,
+     "PRO_interior_phi": -54.163761138916016,
+     "HYP_interior_chi2_exo_mean": 36.82931900024414
+    },
+    {
+     "strain": 0.01699282502832482,
+     "force_pN": 179.33792336589661,
+     "hbonds": 10.746,
+     "HYP_interior_endo": 0.0,
+     "PRO_interior_endo": 0.16216666666666665,
+     "HYP_interior_phi": -43.14747619628906,
+     "PRO_interior_phi": -54.93568801879883,
+     "HYP_interior_chi2_exo_mean": 36.87646484375
+    },
+    {
+     "strain": 0.025170214046915457,
+     "force_pN": 311.8097650091633,
+     "hbonds": 10.5355,
+     "HYP_interior_endo": 0.009,
+     "PRO_interior_endo": 0.17566666666666667,
+     "HYP_interior_phi": -43.57551193237305,
+     "PRO_interior_phi": -55.86520767211914,
+     "HYP_interior_chi2_exo_mean": 36.703670501708984
+    },
+    {
+     "strain": 0.036048905389516266,
+     "force_pN": 433.1881436646613,
+     "hbonds": 10.721,
+     "HYP_interior_endo": 8.333333333333333e-05,
+     "PRO_interior_endo": 0.21375,
+     "HYP_interior_phi": -43.544395446777344,
+     "PRO_interior_phi": -57.44939422607422,
+     "HYP_interior_chi2_exo_mean": 36.7048225402832
+    },
+    {
+     "strain": 0.04748491816735768,
+     "force_pN": 552.2777652790913,
+     "hbonds": 10.83,
+     "HYP_interior_endo": 0.008333333333333333,
+     "PRO_interior_endo": 0.20141666666666666,
+     "HYP_interior_phi": -44.135379791259766,
+     "PRO_interior_phi": -57.9793586730957,
+     "HYP_interior_chi2_exo_mean": 36.5823860168457
+    }
+   ]
+  },
+  "C36mGP": {
+   "L0_nm": 2.5290141653071574,
+   "rate_nm_per_ns": 0.05,
+   "bins": [
+    {
+     "strain": 0.004581752354857037,
+     "force_pN": 63.827310780809654,
+     "hbonds": 10.2265,
+     "HYP_interior_endo": 0.051166666666666666,
+     "PRO_interior_endo": 0.4395833333333333,
+     "HYP_interior_phi": -55.37428283691406,
+     "PRO_interior_phi": -67.82037353515625,
+     "HYP_interior_chi2_exo_mean": 36.308189392089844
+    },
+    {
+     "strain": 0.011166870375451561,
+     "force_pN": 202.2269154860194,
+     "hbonds": 9.9335,
+     "HYP_interior_endo": 0.0005833333333333334,
+     "PRO_interior_endo": 0.4890833333333333,
+     "HYP_interior_phi": -55.205650329589844,
+     "PRO_interior_phi": -69.31639862060547,
+     "HYP_interior_chi2_exo_mean": 36.39442825317383
+    },
+    {
+     "strain": 0.023929000059894023,
+     "force_pN": 314.68597945097997,
+     "hbonds": 10.1615,
+     "HYP_interior_endo": 0.02875,
+     "PRO_interior_endo": 0.45616666666666666,
+     "HYP_interior_phi": -56.04600143432617,
+     "PRO_interior_phi": -69.03235626220703,
+     "HYP_interior_chi2_exo_mean": 36.07453536987305
+    },
+    {
+     "strain": 0.041000672497056384,
+     "force_pN": 409.04699286456184,
+     "hbonds": 9.68,
+     "HYP_interior_endo": 0.07508333333333334,
+     "PRO_interior_endo": 0.46708333333333335,
+     "HYP_interior_phi": -57.02388381958008,
+     "PRO_interior_phi": -69.90937805175781,
+     "HYP_interior_chi2_exo_mean": 36.06547164916992
+    },
+    {
+     "strain": 0.05773150198342765,
+     "force_pN": 504.83938619649,
+     "hbonds": 10.122,
+     "HYP_interior_endo": 0.06758333333333333,
+     "PRO_interior_endo": 0.46508333333333335,
+     "HYP_interior_phi": -58.247310638427734,
+     "PRO_interior_phi": -69.42013549804688,
+     "HYP_interior_chi2_exo_mean": 35.690284729003906
+    }
+   ]
+  }
+ }
+}

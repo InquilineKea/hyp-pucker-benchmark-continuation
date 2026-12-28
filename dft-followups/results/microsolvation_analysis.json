@@ -1,0 +1,77 @@
+{
+ "bare_endo_minus_exo_kcal": 0.06103202185501881,
+ "sites": {
+  "OH_donates_to_water": {
+   "e_bind_exo": -11.154338029811116,
+   "e_bind_endo": -6.991966501559528,
+   "e_int_exo": -13.205395646693074,
+   "e_int_endo": -7.071483690561994,
+   "e_def_exo": 2.0510576168819576,
+   "e_def_endo": 0.07951718900246603,
+   "ddE_bind_endo_minus_exo": 4.1623715282515885,
+   "cluster_endo_minus_exo": 4.223403550106608,
+   "hbonds_exo": "O0-W1:H 1.95, HD1-W1:O 1.96",
+   "hbonds_endo": "HD1-W1:O 1.87"
+  },
+  "water_donates_to_OH": {
+   "e_bind_exo": -6.704202085951497,
+   "e_bind_endo": -5.6595901428999325,
+   "e_int_exo": -7.14204494882516,
+   "e_int_endo": -5.683990569632669,
+   "e_def_exo": 0.4378428628736631,
+   "e_def_endo": 0.024400426732736572,
+   "ddE_bind_endo_minus_exo": 1.0446119430515646,
+   "cluster_endo_minus_exo": 1.1056439649065835,
+   "hbonds_exo": "OD1-W1:H 1.96",
+   "hbonds_endo": "OD1-W1:H 1.94"
+  },
+  "water_donates_to_Hyp_C=O": {
+   "e_bind_exo": -9.87611294083296,
+   "e_bind_endo": -10.68496885202506,
+   "e_int_exo": -11.046185734440394,
+   "e_int_endo": -10.758391279889493,
+   "e_def_exo": 1.1700727936074342,
+   "e_def_endo": 0.07342242786443216,
+   "ddE_bind_endo_minus_exo": -0.808855911192099,
+   "cluster_endo_minus_exo": -0.7478238893370802,
+   "hbonds_exo": "O-W1:H 1.82",
+   "hbonds_endo": "O-W1:H 1.85"
+  },
+  "water_donates_to_Ace_C=O": {
+   "e_bind_exo": -12.75990668705701,
+   "e_bind_endo": -13.093038451033934,
+   "e_int_exo": -13.249130471201763,
+   "e_int_endo": -13.543975410274252,
+   "e_def_exo": 0.48922378414475387,
+   "e_def_endo": 0.45093695924031707,
+   "ddE_bind_endo_minus_exo": -0.33313176397692423,
+   "cluster_endo_minus_exo": -0.2720997421219054,
+   "hbonds_exo": "O0-W1:H 1.79, HN-W1:O 2.10",
+   "hbonds_endo": "O0-W1:H 1.80, HN-W1:O 2.09"
+  },
+  "NMe_NH_donates_to_water": {
+   "e_bind_exo": -12.780811148484982,
+   "e_bind_endo": -13.072434472837282,
+   "e_int_exo": -13.248819550501223,
+   "e_int_endo": -13.541132015577261,
+   "e_def_exo": 0.46800840201624055,
+   "e_def_endo": 0.46869754273998027,
+   "ddE_bind_endo_minus_exo": -0.2916233243522992,
+   "cluster_endo_minus_exo": -0.23059130249728038,
+   "hbonds_exo": "O0-W1:H 1.79, HN-W1:O 2.10",
+   "hbonds_endo": "O0-W1:H 1.80, HN-W1:O 2.09"
+  },
+  "all_five": {
+   "e_bind_exo": -47.48595757506353,
+   "e_bind_endo": -45.7431298926308,
+   "e_int_exo": -49.929170915450285,
+   "e_int_endo": -46.70605148401154,
+   "e_def_exo": 2.4432133403867566,
+   "e_def_endo": 0.9629215913807402,
+   "ddE_bind_endo_minus_exo": 1.7428276824327327,
+   "cluster_endo_minus_exo": 1.8038597042877516,
+   "hbonds_exo": "O0-W4:H 1.63, O-W3:H 1.80, OD1-W2:H 1.96, HD1-W1:O 1.81, HN-W5:O 1.90",
+   "hbonds_endo": "O0-W4:H 1.71, O-W3:H 1.81, OD1-W2:H 1.91, HD1-W1:O 1.93, HN-W5:O 1.83"
+  }
+ }
+}

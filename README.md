@@ -32,7 +32,30 @@ separate continuation with its own incremental records, raw logs and failure fil
   comparison is approximate. CHARMM rings are additionally kinetically
   frozen (6-10 transitions in 38 ns vs 420-1615 for the Amber force fields).
 
-## Key numbers
+## Follow-up studies (28 December 2026)
+
+Six follow-ups, zero failed runs. Details and limits: [`md-pucker/FOLLOWUPS.md`](md-pucker/FOLLOWUPS.md) (GPU MD)
+and [`dft-followups/README.md`](dft-followups/README.md) (DFT). Energies in kcal/mol.
+
+| study | result |
+|---|---|
+| Umbrella sampling of the Hyp pucker (15 windows x 2 ns, WHAM) | dG(endo-exo): ff99SB 0.00, ff14SB +1.71, ff19SB +2.00, C36m +3.43, C36mGP +2.54 (± 0.03-0.05), confirming the unbiased MD. Barrier out of exo: 1.8-2.8 (Amber), 5.2-6.0 (CHARMM). |
+| Matched Pro vs Hyp dipeptide | Plain Pro is near-balanced in all five (-0.4 to +0.7). The 4-OH shifts the balance toward exo by +0.3 (ff99SB), +1.8/+2.2 (ff14SB/ff19SB), +2.7/+2.9 (C36m/C36mGP); DFT electronic-energy shift +1.2 gas, +0.5 ddCOSMO. The force-field differences sit in the hydroxyl parameters. |
+| Explicit-water DFT clusters | In exo one water bridges the Hyp O-H and the preceding carbonyl; endo cannot form it. That water binds exo 4.2 more strongly; a five-water cluster favours exo by 1.7. Continuum water misses this. |
+| (Pro-Hyp-Gly)4 triple helix, 20 ns x 5 | Interior Hyp endo: ff99SB 29.9 %, ff14SB 2.5 %, ff19SB 1.2 %, C36m 0.3 %, C36mGP 1.3 % (NMR 6 %). Interior Pro endo: 55.4, 50.6, 46.3, 16.8, 43.6 % (NMR 58 %). Helix intact in all. |
+| Pulling the helix (to 5-6 % strain, ~500 pN) | Endo population rises with strain only where rings can flip: ff99SB Hyp 29 -> 39 %, Pro 58 -> 67 %; ff14SB Pro 50 -> 66 %; exo-locked Hyp does not respond. One fast ramp per force field. |
+| 3-Hyp / 4-Hyp stereoisomers, DFT only | endo-exo gas / ddCOSMO: trans-4-Hyp +0.07 / -0.24, cis-4-Hyp -7.55 / -6.39 (intramolecular H-bond), trans-3-Hyp -2.03 / -1.54, cis-3-Hyp -0.64 / -0.42, Pro -1.16 / -0.71. |
+
+**Revised reading.** The gas and continuum DFT reference understates the exo preference of Hyp in water (explicit
+waters add roughly 1-2 kcal/mol), and in the triple helix ff14SB and ff19SB are close to the NMR Hyp value while
+ff99SB is far too endo. So ff99SB is not the best description of Hyp; it under-stabilises exo. ff14SB/ff19SB are
+about right for populations. CHARMM36m/36mGP over-stabilise exo by a further 1-1.5 kcal/mol and, more importantly,
+have a 5-6 kcal/mol barrier that freezes the ring; C36m also gets Pro wrong in the helix (17 % endo vs 58 %).
+
+Reproduce: `cd md-pucker && ./reproduce.sh` (now also re-runs the follow-up analyses; needs the raw trajectories from
+the `v1.1-followups` release unpacked into `md-pucker/`) and `cd dft-followups && ./reproduce.sh`.
+
+## Key numbers (original continuation)
 
 | force field | endo % (explicit water, 38 ns) | dG(endo-exo) kcal/mol | pucker transitions | gas MM endo-exo kcal/mol |
 |---|---:|---:|---:|---:|
@@ -62,8 +85,7 @@ Raw trajectory chunks (299 MB compressed) are attached to the GitHub release rat
 
 - DFT: single points on fixed GFN2-xTB geometries (not DFT-optimized), def2-SVP basis, gas or continuum water.
 - MD: CHARMM pucker populations are under-sampled by their own frozen kinetics; reported with exo/endo-start
-  agreement rather than as converged values. Whether the errors propagate measurably to a full triple helix
-  was not tested.
+  agreement rather than as converged values. The follow-up helix runs are 20 ns, single seed, 12-residue chains.
 - The workspace-copy incident documented in `md-pucker/README.md` had no scientific impact (pre-production).
 
 Blog writeup: [humanavianaisymbiosis.wordpress.com](https://humanavianaisymbiosis.wordpress.com/2026/12/13/when-force-fields-freeze-a-ring-what-200-nanoseconds-of-water-reveal-about-hydroxyproline-and-collagen-simulation/)

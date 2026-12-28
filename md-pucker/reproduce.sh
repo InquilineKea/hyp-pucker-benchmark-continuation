@@ -12,9 +12,18 @@ case "${1:-}" in
   --smoke) $PY src/run_md.py dipeptide 1 ff19SB --out /tmp/md_smoke ;;
   --rerun) echo "full reproduction = 200 ns x 2 starts x 5 FFs; resuming any partial runs"; 
            $PY src/run_md.py dipeptide 20 ff99SB ff14SB ff19SB C36m C36mGP --seed 1
-           $PY src/run_md.py dipeptide_endo 20 ff99SB ff14SB ff19SB C36m C36mGP --seed 2 ;;
+           $PY src/run_md.py dipeptide_endo 20 ff99SB ff14SB ff19SB C36m C36mGP --seed 2
+           F="ff99SB ff14SB ff19SB C36m C36mGP"
+           $PY src/run_umbrella.py 2 $F
+           $PY src/run_umbrella.py 2 $F --system pro_dipeptide --out md_umbrella_pro --seed 12
+           $PY src/run_md.py pro_dipeptide 10 $F --seed 3; $PY src/run_md.py pro_dipeptide_endo 10 $F --seed 4
+           $PY src/run_helix.py 20 $F --seed 21; $PY src/run_helix.py 10 $F --pull 0.05 --seed 31 ;;
 esac
 $PY src/check_platforms.py
 $PY src/analyze_md.py
+# follow-up studies 3, 1, 5, 7 (see FOLLOWUPS.md); analyses only, from saved windows/chunks
+$PY src/analyze_umbrella.py > /dev/null
+$PY src/analyze_pro_vs_hyp.py --redo
+if [ -d md_helix ]; then $PY src/analyze_helix.py > /dev/null; fi
 $PY -m pytest tests/ -q
 echo "REPRODUCTION OK"

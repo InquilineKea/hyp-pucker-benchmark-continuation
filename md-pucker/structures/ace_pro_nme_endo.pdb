@@ -1,0 +1,43 @@
+REMARK   1 CREATED WITH OPENMM 8.6.1, 2026-12-28
+HETATM    1  CH3 ACE A   1      55.315   4.376   5.674  1.00  0.00           C  
+HETATM    2  H1  ACE A   1      54.954   4.719   4.707  1.00  0.00           H  
+HETATM    3  H2  ACE A   1      54.529   3.830   6.186  1.00  0.00           H  
+HETATM    4  H3  ACE A   1      55.594   5.242   6.271  1.00  0.00           H  
+HETATM    5  C   ACE A   1      56.511   3.467   5.508  1.00  0.00           C  
+HETATM    6  O   ACE A   1      56.570   2.345   5.978  1.00  0.00           O  
+ATOM      7  N   PRO A  20      57.524   3.967   4.771  1.00  0.00           N  
+ATOM      8  CA  PRO A  20      58.741   3.193   4.617  1.00  0.00           C  
+ATOM      9  HA  PRO A  20      58.488   2.160   4.358  1.00  0.00           H  
+ATOM     10  C   PRO A  20      59.539   3.233   5.930  1.00  0.00           C  
+ATOM     11  O   PRO A  20      59.555   4.210   6.647  1.00  0.00           O  
+ATOM     12  CB  PRO A  20      59.497   3.936   3.512  1.00  0.00           C  
+ATOM     13  HB2 PRO A  20      59.141   3.608   2.534  1.00  0.00           H  
+ATOM     14  HB3 PRO A  20      60.573   3.778   3.570  1.00  0.00           H  
+ATOM     15  CG  PRO A  20      59.100   5.388   3.771  1.00  0.00           C  
+ATOM     16  HG2 PRO A  20      59.680   5.777   4.607  1.00  0.00           H  
+ATOM     17  CD  PRO A  20      57.629   5.283   4.178  1.00  0.00           C  
+ATOM     18  HD2 PRO A  20      56.969   5.354   3.304  1.00  0.00           H  
+ATOM     19  HD3 PRO A  20      57.351   6.062   4.891  1.00  0.00           H  
+ATOM     20  HG3 PRO A  20      59.247   6.029   2.904  1.00  0.00           H  
+HETATM   21  N   NME A   3      60.282   2.129   6.153  1.00  0.00           N  
+HETATM   22  H   NME A   3      60.131   1.312   5.584  1.00  0.00           H  
+HETATM   23  C   NME A   3      61.066   1.961   7.354  1.00  0.00           C  
+HETATM   24  H1  NME A   3      62.087   1.672   7.099  1.00  0.00           H  
+HETATM   25  H2  NME A   3      61.075   2.917   7.874  1.00  0.00           H  
+HETATM   26  H3  NME A   3      60.628   1.203   8.006  1.00  0.00           H  
+TER      27      NME A   3
+CONECT    1    5    2    3    4
+CONECT    2    1
+CONECT    3    1
+CONECT    4    1
+CONECT    5    1    6    7
+CONECT    6    5
+CONECT    7    5
+CONECT   10   21
+CONECT   21   10   23   22
+CONECT   22   21
+CONECT   23   24   25   26   21
+CONECT   24   23
+CONECT   25   23
+CONECT   26   23
+END
