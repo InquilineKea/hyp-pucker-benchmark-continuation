@@ -22,7 +22,7 @@
     "What collagen's mechanics look like once the molecules are assembled into skin."
   ],
   [
-    "https://github.com/InquilineKea/aldh5a1-qm#readme",
+    "https://inquilinekea.github.io/aldh5a1-qm/",
     "ALDH5A1 aldehyde chemistry",
     "Another quantum-chemistry ledger with its failures kept in view."
   ]
@@ -137,7 +137,18 @@
   }
 
   // Wait for the app to draw itself before deciding whether the page scrolls.
-  function arm() { setTimeout(go, 400); }
+  function arm() {
+    // A page that already scrolls is not a canvas app, so show the footer at
+    // once; only wait when the page still fits the window and may be drawing.
+    try {
+      if (document.body &&
+          document.documentElement.scrollHeight > window.innerHeight + 8) {
+        go();
+        return;
+      }
+    } catch (e) { /* fall through to the wait */ }
+    setTimeout(go, 400);
+  }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", arm);
   } else {
