@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which force field gets hydroxyproline's ring right?</title>
+<meta name="description" content="200 ns of explicit-water molecular dynamics and a complete DFT ledger comparing five force fields on the hydroxyproline ring pucker, against the NMR value for the collagen triple helix.">
+<link rel="canonical" href="https://inquilinekea.github.io/hyp-pucker-benchmark-continuation/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Which force field gets hydroxyproline's ring right?">
+<meta property="og:description" content="Five force fields, 200 ns of explicit-water MD and a complete DFT ledger, against the NMR value for collagen.">
+<style>
+:root{--bg:#fbfbf9;--ink:#1a1d21;--dim:#5a646e;--faint:#8a949e;--line:#e2e6ea;
+  --panel:#fff;--hit:#2f7d4f;--miss:#c25a3a;--frozen:#8a7a3f;--ref:#2b6cb0;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--ink:#e7edf3;--dim:#aab5c0;--faint:#78848f;
+  --line:#272f37;--panel:#161b21;--hit:#5fc98a;--miss:#f0885e;--frozen:#d4bb63;--ref:#6cb0ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px 64px}
+header{padding:56px 0 28px}
+h1{font-size:clamp(26px,4.6vw,38px);line-height:1.18;margin:0 0 14px;letter-spacing:-.02em}
+.sub{color:var(--dim);font-size:17px;margin:0;max-width:60ch}
+.answer{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--hit);
+  border-radius:10px;padding:18px 20px;margin:28px 0 0}
+.answer p{margin:0 0 10px}.answer p:last-child{margin:0}
+.answer b{font-weight:600}
+h2{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);
+  margin:48px 0 8px;font-weight:600}
+h2+p{margin-top:0;color:var(--dim)}
+figure{margin:18px 0 0}
+.bars{display:grid;gap:9px}
+.row{display:grid;grid-template-columns:120px 1fr 62px;align-items:center;gap:10px;font-size:14px}
+.row .nm{font:13px/1.3 var(--mono)}
+.track{height:16px;background:var(--line);border-radius:3px;overflow:hidden}
+.fill{height:100%;border-radius:3px}
+.val{text-align:right;font:13px/1.3 var(--mono);color:var(--dim)}
+figcaption{color:var(--faint);font-size:13.5px;margin-top:12px;line-height:1.55}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:6px}
+th{text-align:left;font:600 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;
+  color:var(--faint);padding:0 12px 8px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px 12px 8px 0;border-bottom:1px solid var(--line);color:var(--dim);vertical-align:top}
+td.m{font:13px/1.5 var(--mono);color:var(--ink);white-space:nowrap}
+.correction{border:1px solid var(--line);border-left:3px solid var(--miss);background:var(--panel);
+  border-radius:10px;padding:16px 18px;margin:24px 0 0;font-size:14.5px;color:var(--dim)}
+.correction b{color:var(--ink);display:block;margin-bottom:4px}
+ul{padding-left:20px;color:var(--dim)}li{margin-bottom:7px}
+a{color:var(--ref)}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);
+  color:var(--faint);font-size:13.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Which force field gets hydroxyproline's ring right?</h1>
+  <p class="sub">Five force fields, 200 nanoseconds of explicit-water molecular dynamics, a complete
+  quantum-chemistry ledger, and one measured number to score them against.</p>
+</header>
+
+<div class="answer">
+  <p><b>Use ff14SB or ff19SB.</b> In a (Pro-Hyp-Gly)<sub>4</sub> triple helix they put the interior
+  hydroxyproline ring in the endo pucker 2.5% and 1.2% of the time, against 6% measured by NMR.</p>
+  <p><b>Not ff99SB.</b> It gives 29.9% endo in the helix: far too much, even though it is the one that
+  agrees with the gas-phase quantum chemistry.</p>
+  <p><b>Not CHARMM36m.</b> It is not only 0.3% endo; its ring barely moves at all, 6 to 10 pucker
+  transitions in 38 nanoseconds against 420 to 1,615 for the Amber force fields. It also gets plain
+  proline wrong in the helix, 17% endo against 58% measured.</p>
+</div>
+
+<h2>Endo population in the triple helix</h2>
+<p>Interior hydroxyproline, 20 ns per force field, against the NMR value for collagen.</p>
+<figure>
+  <div class="bars" id="helix"></div>
+  <figcaption>Single seed, 20 ns, 12-residue chains. The helix stayed intact in every run. The two CHARMM bars are drawn apart because their populations are not the real objection to them: their rings barely flip, so the number they settle on is under-sampled by their own kinetics.</figcaption>
+</figure>
+
+<h2>Endo population of the isolated dipeptide</h2>
+<p>38 ns in explicit water, each force field in its own validated water model.</p>
+<figure>
+  <div class="bars" id="dipep"></div>
+  <figcaption>The NMR value is for the triple helix, not the dipeptide, so the comparison here is only
+  approximate; the helix chart above is the like-for-like one.</figcaption>
+</figure>
+
+<h2>The numbers</h2>
+<div class="scroll">
+<table>
+  <tr><th>Force field</th><th>Endo %, dipeptide</th><th>&Delta;G endo&minus;exo</th>
+      <th>Pucker transitions</th><th>Endo %, helix</th></tr>
+  <tr><td class="m">ff99SB</td><td class="m">51.4 &plusmn; 1.9</td><td class="m">&minus;0.03</td><td class="m">1615</td><td class="m">29.9</td></tr>
+  <tr><td class="m">ff14SB</td><td class="m">4.9 &plusmn; 0.2</td><td class="m">+1.77</td><td class="m">786</td><td class="m">2.5</td></tr>
+  <tr><td class="m">ff19SB</td><td class="m">3.5 &plusmn; 0.5</td><td class="m">+1.99</td><td class="m">420</td><td class="m">1.2</td></tr>
+  <tr><td class="m">CHARMM36m</td><td class="m">0.4</td><td class="m">+3.3</td><td class="m">6</td><td class="m">0.3</td></tr>
+  <tr><td class="m">CHARMM36mGP</td><td class="m">0.8</td><td class="m">+2.9</td><td class="m">10</td><td class="m">1.3</td></tr>
+  <tr><td class="m">NMR</td><td class="m">&ndash;</td><td class="m">&ndash;</td><td class="m">&ndash;</td><td class="m">6</td></tr>
+</table>
+</div>
+<p style="color:var(--dim);font-size:14.5px;margin-top:14px">Free energies in kcal/mol. The CHARMM dipeptide
+populations are under-sampled by their own frozen ring kinetics and are reported as such rather than as
+converged values. Umbrella sampling, 15 windows of 2 ns each, reproduced the free energies to within
+0.03 to 0.05.</p>
+
+<h2>Where the disagreement comes from</h2>
+<p>Density functional theory places the two puckers within about 0.1 kcal/mol of each other,
+in gas phase and in continuum water alike, while four of the five force fields penalise endo by
+2.4 to 4.7 kcal/mol as a near-constant offset. That offset survives in explicit water, so it is built
+into the force fields rather than being a solvation or sampling artefact.</p>
+<p>But the continuum calculation is itself incomplete. In the exo pucker a single water bridges the
+hydroxyproline O&ndash;H and the preceding carbonyl, and the endo pucker cannot form that bridge. That
+one water binds exo 4.2 kcal/mol more strongly, and a five-water cluster favours exo by 1.7. Continuum
+water misses this entirely, which is why the gas and continuum reference understates how much water
+prefers exo, and why agreeing with it is not the test it looks like.</p>
+<p>Matched proline and hydroxyproline dipeptides locate the difference: plain proline is near balanced
+in all five force fields, between &minus;0.4 and +0.7. The 4-hydroxyl is what shifts the balance, and it
+shifts it by +0.3 in ff99SB, +1.8 and +2.2 in ff14SB and ff19SB, and +2.7 and +2.9 in the two CHARMM
+force fields. The disagreement lives in the hydroxyl parameters.</p>
+
+<div class="correction">
+  <b>Corrected 24 December 2026</b>
+  This work first reported that ff99SB's 51% endo matched NMR. It does not. The NMR reference is 6% endo
+  for hydroxyproline in the triple helix; 58% is proline's value. No data or analysis changed, only the
+  reading of which number ff99SB was being compared with.
+</div>
+
+<h2>What this does not settle</h2>
+<ul>
+  <li>The quantum chemistry is single points on fixed GFN2-xTB geometries with a def2-SVP basis, in gas
+  phase or continuum water. The geometries were not optimised at the DFT level.</li>
+  <li>The helix runs are 20 ns, one seed, 12-residue chains.</li>
+  <li>The pulling runs that raised the endo population under strain are one fast ramp per force field.</li>
+  <li>Getting the populations right is not the same as getting the kinetics right. CHARMM's 5 to 6 kcal/mol
+  barrier out of exo would matter for anything that depends on the ring moving.</li>
+</ul>
+
+<h2>Reproduce it</h2>
+<p>Each directory is self-contained, with its own README and <span style="font-family:var(--mono);font-size:13.5px">reproduce.sh</span>.
+The quantum-chemistry ledger is complete: 73 of 73 planned jobs, zero failures. Raw trajectory chunks,
+299 MB compressed, are attached to the GitHub release rather than committed here.</p>
+<p><a href="https://github.com/InquilineKea/hyp-pucker-benchmark-continuation#readme">Full write-up, method and limitations in the README</a></p>
+
+<footer>
+  Hydroxyproline force-field benchmark, continuation of an unfinished benchmark in the ScienceClaw
+  hackathon repository. Computational work; no measurement was made here. The NMR comparison value is
+  taken from the literature as used by Pantelopulos &amp; Best 2025.
+</footer>
+
+</div>
+<script>
+(function(){
+  var helix=[["ff99SB",29.9,"miss"],["ff14SB",2.5,"hit"],["ff19SB",1.2,"hit"],
+             ["CHARMM36m",0.3,"frozen"],["CHARMM36mGP",1.3,"frozen"],["NMR (measured)",6,"ref"]];
+  var dipep=[["ff99SB",51.4,"miss"],["ff14SB",4.9,"hit"],["ff19SB",3.5,"hit"],
+             ["CHARMM36m",0.4,"frozen"],["CHARMM36mGP",0.8,"frozen"],["NMR (helix)",6,"ref"]];
+  function draw(id,rows){
+    var max=Math.max.apply(null,rows.map(function(r){return r[1];}));
+    var host=document.getElementById(id);
+    rows.forEach(function(r){
+      var row=document.createElement("div"); row.className="row";
+      var nm=document.createElement("div"); nm.className="nm"; nm.textContent=r[0];
+      var tr=document.createElement("div"); tr.className="track";
+      var fl=document.createElement("div"); fl.className="fill";
+      fl.style.width=Math.max(1.5,(r[1]/max)*100)+"%";
+      fl.style.background="var(--"+r[2]+")";
+      tr.appendChild(fl);
+      var v=document.createElement("div"); v.className="val"; v.textContent=r[1].toFixed(1)+"%";
+      row.appendChild(nm); row.appendChild(tr); row.appendChild(v);
+      host.appendChild(row);
+    });
+  }
+  draw("helix",helix); draw("dipep",dipep);
+})();
+</script>
+    <script src="related.js" defer></script>
+  </body>
+</html>
