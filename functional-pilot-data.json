@@ -1,0 +1,582 @@
+{
+  "schema": 1,
+  "source": "https://github.com/InquilineKea/hyp-pucker-benchmark-continuation/blob/a8f3fd96acf2c8ac6c617d483f3fbc6af8d47d32/dft-continuation/inputs/qm_geometries.json",
+  "geometry_file_sha256": "e1bf781611738b00373623768a2504886b3672e0effd813d94ec57ef2c7f1531",
+  "control": {
+    "delta_kcal_mol": -2.853582709576585e-10,
+    "threshold": 0.02,
+    "passed": true
+  },
+  "new_converged": 9,
+  "new_planned": 15,
+  "records": [
+    {
+      "method": "M06-2X",
+      "xc": "m062x",
+      "environment": "gas",
+      "index": 0,
+      "control": true,
+      "label": "exo",
+      "constraints": {
+        "psi": 150.0,
+        "oh": 180.0
+      },
+      "geom_file_sha256": "e1bf781611738b00373623768a2504886b3672e0effd813d94ec57ef2c7f1531",
+      "geometry_record_sha256": "73f036a4cb50071e4a23f0f1e3fc3b7a83adeb19f4396f66dffe3311b1fb4894",
+      "basis": "def2-SVP",
+      "method_settings": {
+        "dispersion": "none",
+        "density_fit": true,
+        "xc_grid_level": 4,
+        "nlc_grid_level": null,
+        "conv_tol": 1e-09,
+        "max_cycle": 80,
+        "solvent": null,
+        "threads": 3,
+        "max_memory_MB": 3500
+      },
+      "versions": {
+        "pyscf": "2.15.0",
+        "libxc": "7.1.2",
+        "numpy": "1.26.4"
+      },
+      "converged": true,
+      "e_tot_Eh": -647.725031681257,
+      "nbas": 252,
+      "seconds": 53.54060933412984,
+      "timestamp_utc": "2027-01-01T03:04:22.887346+00:00",
+      "observable": "fixed-coordinate electronic energy, no relaxation or thermal/ensemble correction",
+      "receipt_sha256": "53122bb61cc94497f98e4d79ecf9b786ba3bb6a2fd25bc3413271ce94ab9f0b5"
+    },
+    {
+      "method": "M06",
+      "xc": "m06",
+      "environment": "gas",
+      "index": 0,
+      "control": false,
+      "label": "exo",
+      "constraints": {
+        "psi": 150.0,
+        "oh": 180.0
+      },
+      "geom_file_sha256": "e1bf781611738b00373623768a2504886b3672e0effd813d94ec57ef2c7f1531",
+      "geometry_record_sha256": "73f036a4cb50071e4a23f0f1e3fc3b7a83adeb19f4396f66dffe3311b1fb4894",
+      "basis": "def2-SVP",
+      "method_settings": {
+        "dispersion": "none",
+        "density_fit": true,
+        "xc_grid_level": 4,
+        "nlc_grid_level": null,
+        "conv_tol": 1e-09,
+        "max_cycle": 80,
+        "solvent": null,
+        "threads": 3,
+        "max_memory_MB": 3500
+      },
+      "versions": {
+        "pyscf": "2.15.0",
+        "libxc": "7.1.2",
+        "numpy": "1.26.4"
+      },
+      "converged": true,
+      "e_tot_Eh": -647.6053691758877,
+      "nbas": 252,
+      "seconds": 53.88955362490378,
+      "timestamp_utc": "2027-01-01T03:37:32.921059+00:00",
+      "observable": "fixed-coordinate electronic energy, no relaxation or thermal/ensemble correction",
+      "receipt_sha256": "e955d609c8d3f41adec89d7f76bf77beaf2a8a6d497569c4a83cf123b08ae9f1"
+    },
+    {
+      "method": "M06",
+      "xc": "m06",
+      "environment": "gas",
+      "index": 1,
+      "control": false,
+      "label": "endo",
+      "constraints": {
+        "psi": 150.0,
+        "oh": 180.0
+      },
+      "geom_file_sha256": "e1bf781611738b00373623768a2504886b3672e0effd813d94ec57ef2c7f1531",
+      "geometry_record_sha256": "b00b2b32b919e3372e4bacad497a07dd762b27a59f70fb054852628f5640f482",
+      "basis": "def2-SVP",
+      "method_settings": {
+        "dispersion": "none",
+        "density_fit": true,
+        "xc_grid_level": 4,
+        "nlc_grid_level": null,
+        "conv_tol": 1e-09,
+        "max_cycle": 80,
+        "solvent": null,
+        "threads": 3,
+        "max_memory_MB": 3500
+      },
+      "versions": {
+        "pyscf": "2.15.0",
+        "libxc": "7.1.2",
+        "numpy": "1.26.4"
+      },
+      "converged": true,
+      "e_tot_Eh": -647.6049848528426,
+      "nbas": 252,
+      "seconds": 52.66939308284782,
+      "timestamp_utc": "2027-01-01T03:38:26.390551+00:00",
+      "observable": "fixed-coordinate electronic energy, no relaxation or thermal/ensemble correction",
+      "receipt_sha256": "7988850540f40273aaed2e7645b55bd084011bf91b18b3a1e2a32d7da6958753"
+    },
+    {
+      "method": "M06",
+      "xc": "m06",
+      "environment": "gas",
+      "index": 8,
+      "control": false,
+      "label": "+0.0",
+      "constraints": {
+        "psi": 150.0,
+        "oh": 180.0,
+        "chi2": 0.0
+      },
+      "geom_file_sha256": "e1bf781611738b00373623768a2504886b3672e0effd813d94ec57ef2c7f1531",
+      "geometry_record_sha256": "fd99b21924d1cde1e76f93d84320f43a3d5b520d7c2e97a88c40e43e62d52d1a",
+      "basis": "def2-SVP",
+      "method_settings": {
+        "dispersion": "none",
+        "density_fit": true,
+        "xc_grid_level": 4,
+        "nlc_grid_level": null,
+        "conv_tol": 1e-09,
+        "max_cycle": 80,
+        "solvent": null,
+        "threads": 3,
+        "max_memory_MB": 3500
+      },
+      "versions": {
+        "pyscf": "2.15.0",
+        "libxc": "7.1.2",
+        "numpy": "1.26.4"
+      },
+      "converged": true,
+      "e_tot_Eh": -647.6006378269336,
+      "nbas": 252,
+      "seconds": 52.317071417113766,
+      "timestamp_utc": "2027-01-01T03:39:19.502159+00:00",
+      "observable": "fixed-coordinate electronic energy, no relaxation or thermal/ensemble correction",
+      "receipt_sha256": "0a7245a1ef852b6f39216faf4bbeb1f4ef10016b160989a461eb8c51484fc427"
+    },
+    {
+      "method": "M06",
+      "xc": "m06",
+      "environment": "water",
+      "index": 0,
+      "control": false,
+      "label": "exo",
+      "constraints": {
+        "psi": 150.0,
+        "oh": 180.0
+      },
+      "geom_file_sha256": "e1bf781611738b00373623768a2504886b3672e0effd813d94ec57ef2c7f1531",
+      "geometry_record_sha256": "73f036a4cb50071e4a23f0f1e3fc3b7a83adeb19f4396f66dffe3311b1fb4894",
+      "basis": "def2-SVP",
+      "method_settings": {
+        "dispersion": "none",
+        "density_fit": true,
+        "xc_grid_level": 4,
+        "nlc_grid_level": null,
+        "conv_tol": 1e-09,
+        "max_cycle": 80,
+        "solvent": {
+          "model": "ddCOSMO",
+          "eps": 78.3553,
+          "lebedev_order": 17,
+          "lmax": 6
+        },
+        "threads": 3,
+        "max_memory_MB": 3500
+      },
+      "versions": {
+        "pyscf": "2.15.0",
+        "libxc": "7.1.2",
+        "numpy": "1.26.4"
+      },
+      "converged": true,
+      "e_tot_Eh": -647.6226332419408,
+      "nbas": 252,
+      "seconds": 93.77217070898041,
+      "timestamp_utc": "2027-01-01T03:40:54.049417+00:00",
+      "observable": "fixed-coordinate electronic energy, no relaxation or thermal/ensemble correction",
+      "receipt_sha256": "68ac5d45206b6cffad1ca52e0d41edabafa8aefe1e5fb4c37469bbdf36151812"
+    },
+    {
+      "method": "M06",
+      "xc": "m06",
+      "environment": "water",
+      "index": 1,
+      "control": false,
+      "label": "endo",
+      "constraints": {
+        "psi": 150.0,
+        "oh": 180.0
+      },
+      "geom_file_sha256": "e1bf781611738b00373623768a2504886b3672e0effd813d94ec57ef2c7f1531",
+      "geometry_record_sha256": "b00b2b32b919e3372e4bacad497a07dd762b27a59f70fb054852628f5640f482",
+      "basis": "def2-SVP",
+      "method_settings": {
+        "dispersion": "none",
+        "density_fit": true,
+        "xc_grid_level": 4,
+        "nlc_grid_level": null,
+        "conv_tol": 1e-09,
+        "max_cycle": 80,
+        "solvent": {
+          "model": "ddCOSMO",
+          "eps": 78.3553,
+          "lebedev_order": 17,
+          "lmax": 6
+        },
+        "threads": 3,
+        "max_memory_MB": 3500
+      },
+      "versions": {
+        "pyscf": "2.15.0",
+        "libxc": "7.1.2",
+        "numpy": "1.26.4"
+      },
+      "converged": true,
+      "e_tot_Eh": -647.6228118763156,
+      "nbas": 252,
+      "seconds": 93.17506524990313,
+      "timestamp_utc": "2027-01-01T03:42:28.144929+00:00",
+      "observable": "fixed-coordinate electronic energy, no relaxation or thermal/ensemble correction",
+      "receipt_sha256": "c4c5c7679d5511b89b27503eab65086951bb9b4776ab9305e0ea884ea1c26812"
+    },
+    {
+      "method": "M06",
+      "xc": "m06",
+      "environment": "water",
+      "index": 8,
+      "control": false,
+      "label": "+0.0",
+      "constraints": {
+        "psi": 150.0,
+        "oh": 180.0,
+        "chi2": 0.0
+      },
+      "geom_file_sha256": "e1bf781611738b00373623768a2504886b3672e0effd813d94ec57ef2c7f1531",
+      "geometry_record_sha256": "fd99b21924d1cde1e76f93d84320f43a3d5b520d7c2e97a88c40e43e62d52d1a",
+      "basis": "def2-SVP",
+      "method_settings": {
+        "dispersion": "none",
+        "density_fit": true,
+        "xc_grid_level": 4,
+        "nlc_grid_level": null,
+        "conv_tol": 1e-09,
+        "max_cycle": 80,
+        "solvent": {
+          "model": "ddCOSMO",
+          "eps": 78.3553,
+          "lebedev_order": 17,
+          "lmax": 6
+        },
+        "threads": 3,
+        "max_memory_MB": 3500
+      },
+      "versions": {
+        "pyscf": "2.15.0",
+        "libxc": "7.1.2",
+        "numpy": "1.26.4"
+      },
+      "converged": true,
+      "e_tot_Eh": -647.6176508885018,
+      "nbas": 252,
+      "seconds": 92.54501029197127,
+      "timestamp_utc": "2027-01-01T03:44:01.478696+00:00",
+      "observable": "fixed-coordinate electronic energy, no relaxation or thermal/ensemble correction",
+      "receipt_sha256": "40e15076ba599bafff06f2ca5975fc9d43a1d32097d845096aebc51c59a9f1f2"
+    },
+    {
+      "method": "M06-2X",
+      "xc": "m062x",
+      "environment": "water",
+      "index": 0,
+      "control": false,
+      "label": "exo",
+      "constraints": {
+        "psi": 150.0,
+        "oh": 180.0
+      },
+      "geom_file_sha256": "e1bf781611738b00373623768a2504886b3672e0effd813d94ec57ef2c7f1531",
+      "geometry_record_sha256": "73f036a4cb50071e4a23f0f1e3fc3b7a83adeb19f4396f66dffe3311b1fb4894",
+      "basis": "def2-SVP",
+      "method_settings": {
+        "dispersion": "none",
+        "density_fit": true,
+        "xc_grid_level": 4,
+        "nlc_grid_level": null,
+        "conv_tol": 1e-09,
+        "max_cycle": 80,
+        "solvent": {
+          "model": "ddCOSMO",
+          "eps": 78.3553,
+          "lebedev_order": 17,
+          "lmax": 6
+        },
+        "threads": 3,
+        "max_memory_MB": 3500
+      },
+      "versions": {
+        "pyscf": "2.15.0",
+        "libxc": "7.1.2",
+        "numpy": "1.26.4"
+      },
+      "converged": true,
+      "e_tot_Eh": -647.7428127410976,
+      "nbas": 252,
+      "seconds": 100.37551562488079,
+      "timestamp_utc": "2027-01-01T04:21:43.215892+00:00",
+      "observable": "fixed-coordinate electronic energy, no relaxation or thermal/ensemble correction",
+      "receipt_sha256": "05999ae5fad06136198fa49d3b4f95a49b458ea19a1db6c5f264b2389311ed41"
+    },
+    {
+      "method": "M06-2X",
+      "xc": "m062x",
+      "environment": "water",
+      "index": 1,
+      "control": false,
+      "label": "endo",
+      "constraints": {
+        "psi": 150.0,
+        "oh": 180.0
+      },
+      "geom_file_sha256": "e1bf781611738b00373623768a2504886b3672e0effd813d94ec57ef2c7f1531",
+      "geometry_record_sha256": "b00b2b32b919e3372e4bacad497a07dd762b27a59f70fb054852628f5640f482",
+      "basis": "def2-SVP",
+      "method_settings": {
+        "dispersion": "none",
+        "density_fit": true,
+        "xc_grid_level": 4,
+        "nlc_grid_level": null,
+        "conv_tol": 1e-09,
+        "max_cycle": 80,
+        "solvent": {
+          "model": "ddCOSMO",
+          "eps": 78.3553,
+          "lebedev_order": 17,
+          "lmax": 6
+        },
+        "threads": 3,
+        "max_memory_MB": 3500
+      },
+      "versions": {
+        "pyscf": "2.15.0",
+        "libxc": "7.1.2",
+        "numpy": "1.26.4"
+      },
+      "converged": true,
+      "e_tot_Eh": -647.7428880151137,
+      "nbas": 252,
+      "seconds": 99.93192037497647,
+      "timestamp_utc": "2027-01-01T04:23:23.824754+00:00",
+      "observable": "fixed-coordinate electronic energy, no relaxation or thermal/ensemble correction",
+      "receipt_sha256": "fc7c58f01385dd8e4fff89347677cb2e8249f5a8128f13c4ccb43d9f8d28406a"
+    },
+    {
+      "method": "M06-2X",
+      "xc": "m062x",
+      "environment": "water",
+      "index": 8,
+      "control": false,
+      "label": "+0.0",
+      "constraints": {
+        "psi": 150.0,
+        "oh": 180.0,
+        "chi2": 0.0
+      },
+      "geom_file_sha256": "e1bf781611738b00373623768a2504886b3672e0effd813d94ec57ef2c7f1531",
+      "geometry_record_sha256": "fd99b21924d1cde1e76f93d84320f43a3d5b520d7c2e97a88c40e43e62d52d1a",
+      "basis": "def2-SVP",
+      "method_settings": {
+        "dispersion": "none",
+        "density_fit": true,
+        "xc_grid_level": 4,
+        "nlc_grid_level": null,
+        "conv_tol": 1e-09,
+        "max_cycle": 80,
+        "solvent": {
+          "model": "ddCOSMO",
+          "eps": 78.3553,
+          "lebedev_order": 17,
+          "lmax": 6
+        },
+        "threads": 3,
+        "max_memory_MB": 3500
+      },
+      "versions": {
+        "pyscf": "2.15.0",
+        "libxc": "7.1.2",
+        "numpy": "1.26.4"
+      },
+      "converged": true,
+      "e_tot_Eh": -647.7379826817458,
+      "nbas": 252,
+      "seconds": 100.0384305419866,
+      "timestamp_utc": "2027-01-01T04:25:04.529099+00:00",
+      "observable": "fixed-coordinate electronic energy, no relaxation or thermal/ensemble correction",
+      "receipt_sha256": "9bc42b8a8f5cee9d56bf1ef1d17781bc14d2db8f9a24c2329608dcdb6b815b8c"
+    }
+  ],
+  "missing_or_failed": [
+    {
+      "method": "omegaB97X-V",
+      "xc": "wb97x-v",
+      "environment": "gas",
+      "index": 0,
+      "control": false,
+      "reason": "failed or timed out (see job status)"
+    },
+    {
+      "method": "omegaB97X-V",
+      "xc": "wb97x-v",
+      "environment": "gas",
+      "index": 1,
+      "control": false,
+      "reason": "failed or timed out (see job status)"
+    },
+    {
+      "method": "omegaB97X-V",
+      "xc": "wb97x-v",
+      "environment": "gas",
+      "index": 8,
+      "control": false,
+      "reason": "failed or timed out (see job status)"
+    },
+    {
+      "method": "omegaB97X-V",
+      "xc": "wb97x-v",
+      "environment": "water",
+      "index": 0,
+      "control": false,
+      "reason": "failed or timed out (see job status)"
+    },
+    {
+      "method": "omegaB97X-V",
+      "xc": "wb97x-v",
+      "environment": "water",
+      "index": 1,
+      "control": false,
+      "reason": "failed or timed out (see job status)"
+    },
+    {
+      "method": "omegaB97X-V",
+      "xc": "wb97x-v",
+      "environment": "water",
+      "index": 8,
+      "control": false,
+      "reason": "failed or timed out (see job status)"
+    }
+  ],
+  "comparison_groups": [
+    {
+      "method": "M06",
+      "medium": "gas",
+      "endo_minus_exo": 0.2411663519282978,
+      "middle_minus_exo": 2.9689662935127132,
+      "origin": "new matched fixed coordinate"
+    },
+    {
+      "method": "M06",
+      "medium": "water",
+      "endo_minus_exo": -0.11209476259012853,
+      "middle_minus_exo": 3.1264739857916966,
+      "origin": "new matched fixed coordinate"
+    },
+    {
+      "method": "M06-2X",
+      "medium": "water",
+      "endo_minus_exo": -0.04723515826513079,
+      "middle_minus_exo": 3.030908003221213,
+      "origin": "new matched fixed coordinate"
+    },
+    {
+      "method": "M06-2X",
+      "medium": "gas",
+      "endo_minus_exo": 0.2955919396545509,
+      "middle_minus_exo": 2.8194812479868023,
+      "origin": "archived fixed coordinate; control repeated"
+    }
+  ],
+  "source_reused_baseline": [
+    {
+      "index": 0,
+      "label": "exo",
+      "method": "M06-2X/def2-SVP",
+      "method_settings": {
+        "basis": "def2-svp",
+        "conv_tol": 1e-09,
+        "density_fit": true,
+        "disp": null,
+        "grid": 4,
+        "xc": "m062x"
+      },
+      "e_tot": -647.7250316812565,
+      "seconds": 62.397,
+      "versions": {
+        "cpu_count": 8,
+        "numpy": "2.2.6",
+        "platform": "Linux-6.8.0-1060-aws-x86_64-with-glibc2.35",
+        "pyscf": "2.15.1",
+        "pyscf_dispersion": "1.7.0",
+        "python": "3.10.12",
+        "scipy": "1.15.3"
+      }
+    },
+    {
+      "index": 1,
+      "label": "endo",
+      "method": "M06-2X/def2-SVP",
+      "method_settings": {
+        "basis": "def2-svp",
+        "conv_tol": 1e-09,
+        "density_fit": true,
+        "disp": null,
+        "grid": 4,
+        "xc": "m062x"
+      },
+      "e_tot": -647.7245606255165,
+      "seconds": 62.298,
+      "versions": {
+        "cpu_count": 8,
+        "numpy": "2.2.6",
+        "platform": "Linux-6.8.0-1060-aws-x86_64-with-glibc2.35",
+        "pyscf": "2.15.1",
+        "pyscf_dispersion": "1.7.0",
+        "python": "3.10.12",
+        "scipy": "1.15.3"
+      }
+    },
+    {
+      "index": 8,
+      "label": "+0.0",
+      "method": "M06-2X/def2-SVP",
+      "method_settings": {
+        "basis": "def2-svp",
+        "conv_tol": 1e-09,
+        "density_fit": true,
+        "disp": null,
+        "grid": 4,
+        "xc": "m062x"
+      },
+      "e_tot": -647.7205385518859,
+      "seconds": 54.909,
+      "versions": {
+        "cpu_count": 8,
+        "numpy": "2.2.6",
+        "platform": "Linux-6.8.0-1060-aws-x86_64-with-glibc2.35",
+        "pyscf": "2.15.1",
+        "pyscf_dispersion": "1.7.0",
+        "python": "3.10.12",
+        "scipy": "1.15.3"
+      }
+    }
+  ],
+  "caveat": "Fixed constrained geometries, def2-SVP single-point electronic energies. No thermal correction, no DFT geometry optimization, and no full transition-state verification. No independent correlated wavefunction reference, ranking or solution populations."
+}
