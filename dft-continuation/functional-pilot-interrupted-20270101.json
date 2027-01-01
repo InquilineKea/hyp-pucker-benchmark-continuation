@@ -1,0 +1,174 @@
+{
+  "control": {
+    "delta_kcal_mol": -2.853582709576585e-10,
+    "threshold": 0.02,
+    "passed": true
+  },
+  "control_receipt": {
+    "method": "M06-2X",
+    "xc": "m062x",
+    "environment": "gas",
+    "index": 0,
+    "control": true,
+    "label": "exo",
+    "constraints": {
+      "psi": 150,
+      "oh": 180
+    },
+    "geom_file_sha256": "e1bf781611738b00373623768a2504886b3672e0effd813d94ec57ef2c7f1531",
+    "geometry_record_sha256": "73f036a4cb50071e4a23f0f1e3fc3b7a83adeb19f4396f66dffe3311b1fb4894",
+    "basis": "def2-SVP",
+    "method_settings": {
+      "dispersion": "none",
+      "density_fit": true,
+      "xc_grid_level": 4,
+      "nlc_grid_level": null,
+      "conv_tol": 1e-9,
+      "max_cycle": 80,
+      "solvent": null,
+      "threads": 3,
+      "max_memory_MB": 3500
+    },
+    "versions": {
+      "pyscf": "2.15.0",
+      "libxc": "7.1.2",
+      "numpy": "1.26.4"
+    },
+    "converged": true,
+    "e_tot_Eh": -647.725031681257,
+    "nbas": 252,
+    "seconds": 53.54060933412984,
+    "timestamp_utc": "2027-01-01T03:04:22.887346+00:00",
+    "observable": "fixed-coordinate electronic energy, no relaxation or thermal/ensemble correction"
+  },
+  "new_planned": 15,
+  "new_converged": 0,
+  "finished_marker": false,
+  "status": "interrupted; worker no longer present; cause unknown",
+  "started_without_receipt": [
+    "M06 gas exo (index 0)"
+  ],
+  "no_attempt_receipt_for_remaining": 14,
+  "jobs": [
+    {
+      "method": "M06-2X",
+      "xc": "m062x",
+      "environment": "gas",
+      "index": 0,
+      "control": true
+    },
+    {
+      "method": "M06",
+      "xc": "m06",
+      "environment": "gas",
+      "index": 0,
+      "control": false
+    },
+    {
+      "method": "M06",
+      "xc": "m06",
+      "environment": "gas",
+      "index": 1,
+      "control": false
+    },
+    {
+      "method": "M06",
+      "xc": "m06",
+      "environment": "gas",
+      "index": 8,
+      "control": false
+    },
+    {
+      "method": "M06",
+      "xc": "m06",
+      "environment": "water",
+      "index": 0,
+      "control": false
+    },
+    {
+      "method": "M06",
+      "xc": "m06",
+      "environment": "water",
+      "index": 1,
+      "control": false
+    },
+    {
+      "method": "M06",
+      "xc": "m06",
+      "environment": "water",
+      "index": 8,
+      "control": false
+    },
+    {
+      "method": "omegaB97X-V",
+      "xc": "wb97x-v",
+      "environment": "gas",
+      "index": 0,
+      "control": false
+    },
+    {
+      "method": "omegaB97X-V",
+      "xc": "wb97x-v",
+      "environment": "gas",
+      "index": 1,
+      "control": false
+    },
+    {
+      "method": "omegaB97X-V",
+      "xc": "wb97x-v",
+      "environment": "gas",
+      "index": 8,
+      "control": false
+    },
+    {
+      "method": "omegaB97X-V",
+      "xc": "wb97x-v",
+      "environment": "water",
+      "index": 0,
+      "control": false
+    },
+    {
+      "method": "omegaB97X-V",
+      "xc": "wb97x-v",
+      "environment": "water",
+      "index": 1,
+      "control": false
+    },
+    {
+      "method": "omegaB97X-V",
+      "xc": "wb97x-v",
+      "environment": "water",
+      "index": 8,
+      "control": false
+    },
+    {
+      "method": "M06-2X",
+      "xc": "m062x",
+      "environment": "water",
+      "index": 0,
+      "control": false
+    },
+    {
+      "method": "M06-2X",
+      "xc": "m062x",
+      "environment": "water",
+      "index": 1,
+      "control": false
+    },
+    {
+      "method": "M06-2X",
+      "xc": "m062x",
+      "environment": "water",
+      "index": 8,
+      "control": false
+    }
+  ],
+  "source_geometry": "https://github.com/InquilineKea/hyp-pucker-benchmark-continuation/blob/a8f3fd96acf2c8ac6c617d483f3fbc6af8d47d32/dft-continuation/inputs/qm_geometries.json",
+  "receipt_sha256": {
+    "control-M06-2X-gas-0.json": "53122bb61cc94497f98e4d79ecf9b786ba3bb6a2fd25bc3413271ce94ab9f0b5",
+    "control-check.json": "9bf1b259ba8c1428556665ae1cbd142807562e157dbdb70fc0367dc6ac43d182",
+    "jobs.json": "f48a9ed168c71ead615e5d130a85d183cbb561d16e0b9b2fd40df31b003ef986"
+  },
+  "checked_utc": "2027-01-01T03:32:00Z",
+  "note": "No new energy from the 15-point comparison is available. The control is a reproduction within the same electronic structure method, not independent high-level validation. No automatic retries or paid jobs."
+}
